@@ -1,9 +1,16 @@
-/* Anek Bangla (Latin letters), SIL Open Font License: fonts/OFL.txt */
+/* Anek Bangla, SIL Open Font License: fonts/OFL.txt */
 @font-face {
   font-family: "Anek Bangla";
   src: url("fonts/anek-bangla-latin-wght-normal.woff2") format("woff2");
   font-weight: 100 800;
   font-display: swap;
+}
+@font-face {
+  font-family: "Anek Bangla";
+  src: url("fonts/anek-bangla-bengali-wght-normal.woff2") format("woff2");
+  font-weight: 100 800;
+  font-display: swap;
+  unicode-range: U+0951-0952, U+0964-0965, U+0980-09FE, U+200C-200D, U+20B9, U+25CC;
 }
 
 :root {
@@ -35,7 +42,10 @@ a:hover { color: var(--red); }
 .skip { position: absolute; left: -999px; }
 .skip:focus { left: 1rem; top: 1rem; z-index: 1; padding: .5rem 1rem; background: #fff; }
 
-nav { display: flex; flex-wrap: wrap; gap: 0 1.5rem; padding: 1rem var(--gutter); }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 2rem; padding: 1rem var(--gutter); }
+nav, .languages { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+.languages a { padding: .5rem 0; font-weight: 500; }
+.languages a[aria-current] { color: var(--red); text-decoration: none; }
 nav a { padding: .5rem 0; text-decoration: none; font-weight: 500; }
 
 h1, h2, h3 { line-height: 1.15; text-wrap: balance; }
@@ -43,6 +53,10 @@ h1 { font-size: clamp(3.25rem, 11vw, 8.5rem); font-weight: 800; line-height: .95
 h2 { font-size: clamp(2rem, 5vw, 3.25rem); font-weight: 700; line-height: 1; }
 h3 { font-size: 1.375rem; font-weight: 700; }
 ul { list-style: none; padding: 0; }
+
+/* Bangla needs room for the vowel signs, and its headline must stay joined */
+:lang(bn) h1 { line-height: 1.15; letter-spacing: 0; }
+:lang(bn) h3 { line-height: 1.35; }
 
 .intro {
   display: flex;
@@ -146,6 +160,7 @@ h2::after {
 @media (max-width: 50rem) {
   .records article { grid-template-columns: minmax(0, 1fr); }
   nav { gap: 0 .9rem; font-size: 1rem; }
+  .languages { font-size: 1rem; }
   .intro { flex-direction: column; }
   .intro > div:first-child { flex: none; }
   .photo { order: -1; flex: none; width: 9rem; }
