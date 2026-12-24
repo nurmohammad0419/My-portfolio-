@@ -1,0 +1,55 @@
+# Publishes the static site to GitHub Pages on every push to main.
+# Requires Settings > Pages > Source: "GitHub Actions".
+name: Deploy site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    outputs:
+      ready: ${{ steps.site.outputs.ready }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Collect site files
+        id: site
+        run: |
+          if [ ! -f index.html ]; then
+            echo "::notice::No index.html yet, so there is nothing to publish."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          mkdir _site
+          git archive HEAD | tar -x -C _site --exclude='.*' --exclude='*.md' --exclude='agents'
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-pages-artifact@v5
+        if: steps.site.outputs.ready == 'true'
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    if: needs.build.outputs.ready == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
