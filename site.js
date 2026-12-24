@@ -1,49 +1,7 @@
-// Fills the page from the profile file of the chosen language. Empty values and
-// values that still start with "TODO:" are left out, along with any block that
-// ends up empty.
+// Fills the page from content/profile.json. Empty values and values that still
+// start with "TODO:" are left out, along with any block that ends up empty.
 
-const LANGUAGES = {
-  en: { file: "content/profile.json", locale: "en-US" },
-  bn: { file: "content/profile.bn.json", locale: "bn-BD" },
-};
-
-// The English labels are the text already in index.html.
-const BANGLA_LABELS = {
-  skip: "মূল লেখায় যান",
-  projects: "প্রজেক্ট",
-  experience: "অভিজ্ঞতা",
-  websites: "ওয়েবসাইট",
-  skills: "দক্ষতা",
-  contact: "যোগাযোগ",
-  getInTouch: "যোগাযোগ করুন",
-  previous: "আগেরটি",
-  pause: "থামান",
-  next: "পরেরটি",
-  education: "শিক্ষা",
-  software: "সফটওয়্যার",
-  languages: "ভাষা",
-  licences: "লাইসেন্স",
-  loadError: "তথ্য আনা যায়নি। পেজটি আবার লোড করুন।",
-};
-
-const TEXT = {
-  en: {
-    present: "Present",
-    inLanguages: (names) => `In ${names}`,
-    portrait: (name) => `Portrait of ${name}`,
-    description: (name) => `${name}: projects, experience, skills and contact.`,
-  },
-  bn: {
-    present: "বর্তমান",
-    inLanguages: (names) => `ভাষা: ${names}`,
-    portrait: (name) => `${name}-এর ছবি`,
-    description: (name) => `${name}: প্রজেক্ট, অভিজ্ঞতা, দক্ষতা ও যোগাযোগ।`,
-  },
-};
-
-const requested = new URLSearchParams(location.search).get("lang");
-const language = Object.hasOwn(LANGUAGES, requested ?? "") ? requested : "en";
-const text = TEXT[language];
+const PROFILE = "content/profile.json";
 
 const has = (value) =>
   typeof value === "string" && value.trim() !== "" && !value.trim().startsWith("TODO:");
@@ -81,12 +39,12 @@ function fill(name, content) {
 
 function formatDate(value) {
   if (!has(value)) return "";
-  if (value.trim().toLowerCase() === "present") return text.present;
+  if (value.trim().toLowerCase() === "present") return "Present";
   const match = value.trim().match(/^(\d{4})(?:-(0[1-9]|1[0-2]))?$/);
   if (!match) return value;
   const [, year, month] = match;
   const options = { year: "numeric", timeZone: "UTC", ...(month && { month: "short" }) };
-  return new Intl.DateTimeFormat(LANGUAGES[language].locale, options).format(Date.UTC(year, (month ?? 1) - 1));
+  return new Intl.DateTimeFormat("en-US", options).format(Date.UTC(year, (month ?? 1) - 1));
 }
 
 function record(title, item) {
@@ -109,7 +67,7 @@ function digitalRecord({ name, url, description, languages = [], links = [] }) {
   return element("article", [
     element("div", [
       element("h3", isWebLink(url) ? link(name, url) : name),
-      languageNames && element("p", text.inLanguages(languageNames), "where"),
+      languageNames && element("p", `In ${languageNames}`, "where"),
       has(description) && element("p", description),
       channels.length > 0 && element("ul", channels, "channels"),
     ]),
@@ -120,7 +78,7 @@ function photo(profile) {
   if (!has(profile.photo)) return null;
   const image = element("img");
   image.src = profile.photo;
-  image.alt = has(profile.name) ? text.portrait(profile.name) : "";
+  image.alt = has(profile.name) ? `Portrait of ${profile.name}` : "";
   return image;
 }
 
@@ -129,7 +87,7 @@ function render(profile) {
     fill("name", profile.name);
     document.title = joined([profile.name, profile.profession], " | ");
     document.querySelector('meta[name="description"]').content =
-      text.description(joined([profile.name, profile.profession], ", "));
+      `${joined([profile.name, profile.profession], ", ")}: projects, experience, skills and contact.`;
   }
   fill("profession", joined([profile.profession, profile.tagline], ", "));
   fill("place", joined([profile.location], ""));
@@ -160,15 +118,7 @@ function render(profile) {
   ]);
 }
 
-document.documentElement.lang = language;
-document.querySelector(`.languages a[lang="${language}"]`).setAttribute("aria-current", "true");
-if (language === "bn") {
-  for (const node of document.querySelectorAll("[data-label]")) {
-    node.textContent = BANGLA_LABELS[node.dataset.label];
-  }
-}
-
-fetch(LANGUAGES[language].file)
+fetch(PROFILE)
   .then((response) => {
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     return response.json();
@@ -180,7 +130,7 @@ fetch(LANGUAGES[language].file)
     import("./scene.js").catch((error) => console.warn("No 3D background", error));
   })
   .catch((error) => {
-    console.error(`Could not load ${LANGUAGES[language].file}`, error);
+    console.error(`Could not load ${PROFILE}`, error);
     for (const section of document.querySelectorAll("main > section")) section.hidden = true;
     document.getElementById("notice").hidden = false;
   });

@@ -5,13 +5,6 @@
   font-weight: 100 800;
   font-display: swap;
 }
-@font-face {
-  font-family: "Anek Bangla";
-  src: url("fonts/anek-bangla-bengali-wght-normal.woff2") format("woff2");
-  font-weight: 100 800;
-  font-display: swap;
-  unicode-range: U+0951-0952, U+0964-0965, U+0980-09FE, U+200C-200D, U+20B9, U+25CC;
-}
 
 *, ::before, ::after { box-sizing: border-box; margin: 0; }
 [hidden] { display: none !important; }
@@ -43,18 +36,15 @@ a { color: inherit; text-underline-offset: .2em; }
 /* The drops of scene.js, behind everything */
 .scene { position: fixed; top: 0; left: 0; z-index: -1; width: 100%; height: 100vh; height: 100lvh; pointer-events: none; }
 
-.top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 2rem; padding: 1rem var(--gutter); }
-nav, .languages { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
-nav a, .languages a { padding: .5rem 0; font-weight: 500; }
-nav a:not(:hover), .languages a[aria-current] { text-decoration: none; }
-.languages a[aria-current] { color: var(--green); font-weight: 700; }
+nav { display: flex; flex-wrap: wrap; gap: 0 1.5rem; padding: 1rem var(--gutter); }
+nav a { padding: .5rem 0; font-weight: 500; }
+nav a:not(:hover) { text-decoration: none; }
 
 h1, h2, h3 { line-height: 1.2; text-wrap: balance; }
 h1 { font-size: 2.6rem; font-weight: 800; letter-spacing: -.01em; }
 h2 { font-size: clamp(2.25rem, 5vw, 3.5rem); font-weight: 800; text-align: center; margin-bottom: 1.75rem; }
 h3 { font-size: 1.375rem; font-weight: 700; }
 ul { list-style: none; padding: 0; }
-:lang(bn) :is(h1, h2, h3) { line-height: 1.35; letter-spacing: 0; }
 
 main { overflow-x: clip; }
 section { padding: clamp(2.5rem, 6vw, 5rem) var(--gutter); }
@@ -220,7 +210,7 @@ section { padding: clamp(2.5rem, 6vw, 5rem) var(--gutter); }
 
 @media (max-width: 56rem) {
   nav { gap: 0 .9rem; }
-  nav, .languages { font-size: 1rem; }
+  nav { font-size: 1rem; }
   .intro { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-top: 0; gap: 2rem; }
   .intro .stage { order: 0; padding: 5.5rem 0 1.5rem; }
   .about { margin: 0 auto; }
