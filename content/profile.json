@@ -8,7 +8,7 @@
   "tagline": "MEP & Plumbing Works",
   "location": "Riyadh, Saudi Arabia",
   "intro": "Results-driven Plumbing Supervisor with 9+ years of MEP and plumbing experience in Saudi Arabia on giga-projects including the NEOM Green Hydrogen Project (Air Products / L&T), Red Sea Global and King Abdullah Financial District (KAFD), as well as royal palaces, hospitals and hotels. Experienced in supervising plumbing systems, water supply, drainage, sewage, HDPE firefighting and irrigation networks from installation through pressure testing, inspection and handover. Strong in manpower planning, shop drawing reading, QA/QC coordination and HSE compliance, delivering work safely, on schedule and to specification.",
-  "photo": "TODO: ছবি প্রকাশের অনুমতি বাকি",
+  "photo": "content/photo.webp",
   "skills": [
     "Plumbing & Site Supervision",
     "Manpower Planning & Crew Leadership",
@@ -195,7 +195,7 @@
     }
   ],
   "contact": {
-    "email": "TODO: ইমেইল প্রকাশের অনুমতি বাকি",
+    "email": "nurmohammad0419@gmail.com",
     "links": [
       {
         "label": "LinkedIn",
@@ -206,5 +206,56 @@
         "url": "https://github.com/nurmohammad0419"
       }
     ]
-  }
+  },
+  "digitalProjects": [
+    {
+      "name": "iqamly",
+      "type": "website",
+      "url": "https://iqamly.com/",
+      "description": "Free step-by-step guides and tools for Saudi services such as Absher, Qiwa and iqama.",
+      "languages": [
+        "English",
+        "Bangla",
+        "Hindi",
+        "Urdu"
+      ],
+      "links": [
+        {
+          "label": "YouTube",
+          "url": "https://www.youtube.com/@iqamly"
+        },
+        {
+          "label": "Facebook",
+          "url": "https://www.facebook.com/iqamly"
+        },
+        {
+          "label": "TikTok",
+          "url": "https://www.tiktok.com/@iqamly"
+        },
+        {
+          "label": "WhatsApp",
+          "url": "https://whatsapp.com/channel/0029VbEsfMMJ3jv72wvTac01"
+        }
+      ]
+    },
+    {
+      "name": "GoSpotGuide",
+      "type": "website",
+      "url": "https://gospotguide.com/",
+      "description": "Travel guides, spot by spot: history, photos, opening hours, tickets and how to get there. Live for Saudi Arabia and Türkiye.",
+      "links": []
+    },
+    {
+      "name": "iqamly bot studio",
+      "type": "bot",
+      "description": "Bot studio built for iqamly.",
+      "links": []
+    },
+    {
+      "name": "GoSpotGuide bot studio",
+      "type": "bot",
+      "description": "Bot studio built for GoSpotGuide.",
+      "links": []
+    }
+  ]
 }
