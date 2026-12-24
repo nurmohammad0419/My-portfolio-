@@ -68,8 +68,41 @@ function record(title, item) {
   const rest = [
     has(item.description) && element("p", item.description),
     highlights.length > 0 && element("ul", highlights),
+    gallery(item.photos),
   ].filter(Boolean);
   return element("article", rest.length > 0 ? foldable(head, rest) : head);
+}
+
+/** Opens a photo over the page. */
+function view({ src, caption }) {
+  const viewer = document.querySelector(".viewer");
+  const image = viewer.querySelector("img");
+  image.src = local(src);
+  image.alt = caption;
+  viewer.querySelector("p").textContent = caption;
+  viewer.showModal();
+}
+
+function photoButton(src, caption, tag = "") {
+  const image = element("img");
+  image.src = local(src);
+  image.alt = caption;
+  image.loading = "lazy";
+  const button = element("button", [image, tag && element("span", tag)], "photo-button");
+  button.type = "button";
+  button.addEventListener("click", () => view({ src, caption: joined([tag, caption], ": ") }));
+  return button;
+}
+
+/** Work photos. An entry is one photo, { src, caption }, or a comparison, { before, after, caption }. */
+function gallery(photos = []) {
+  const figures = photos.map(({ src, before, after, caption = "" }) => {
+    const pictures = has(before) && has(after)
+      ? [photoButton(before, caption, "Before"), photoButton(after, caption, "After")]
+      : has(src) && [photoButton(src, caption)];
+    return pictures && element("figure", [element("div", pictures), has(caption) && element("figcaption", caption)]);
+  }).filter(Boolean);
+  return figures.length > 0 && element("div", figures, "gallery");
 }
 
 /** The first sentence, with the others folded away. */
@@ -91,6 +124,29 @@ function digitalRecord({ name, url, description, languages = [], links = [] }) {
       channels.length > 0 && element("ul", channels, "channels"),
     ]),
   ]);
+}
+
+/** A licence or certificate. With an `image` it shows the paper itself. */
+function paper({ name, detail, image }) {
+  return element("article", [
+    has(image) && photoButton(image, name),
+    element("div", [element("h3", name), has(detail) && element("p", detail, "where")]),
+  ]);
+}
+
+/** The site has no server, so the visitor's own email app opens with the message written in it. */
+function messageForm(email) {
+  const form = document.getElementById("message");
+  form.hidden = !has(email);
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const { name, message } = Object.fromEntries(new FormData(form));
+    const subject = encodeURIComponent(`Portfolio message from ${name}`);
+    const body = encodeURIComponent(`${message}\n\n${name}`);
+    location.href = `mailto:${email.trim()}?subject=${subject}&body=${body}`;
+    form.querySelector("[role=status]").textContent =
+      `Your email app should open now. Press send there. If it does not open, write to ${email}.`;
+  });
 }
 
 function photo(profile) {
@@ -126,15 +182,27 @@ function render(profile) {
   fill("skills", listItems(profile.skills));
   fill("technicalSkills", listItems(profile.technicalSkills));
   fill("languages", listItems(profile.languages));
-  fill("licenses", listItems(profile.licenses));
-  fill("education", (profile.education ?? []).filter(({ degree }) => has(degree))
-    .map(({ degree, institution, year }) => element("li", joined([degree, institution, formatDate(year)], ", "))));
+  const licenses = (profile.licenses ?? []).map((item) => (typeof item === "string" ? { name: item } : item));
+  const education = (profile.education ?? []).map(({ degree, institution, year, image }) =>
+    ({ name: degree, detail: joined([institution, formatDate(year)], ", "), image }));
+  const papers = [...licenses, ...education].filter(({ name }) => has(name));
+  fill("certificates", papers.map(paper));
+  document.getElementById("certificates").hidden = papers.length === 0;
 
-  const { email, links = [] } = profile.contact ?? {};
+  const cv = document.querySelector('[data-field="cv"]');
+  cv.hidden = !has(profile.cv);
+  if (has(profile.cv)) {
+    cv.href = local(profile.cv);
+    cv.download = profile.cv.split("/").pop();
+  }
+
+  const { email, whatsapp, links = [] } = profile.contact ?? {};
   fill("contact", [
+    has(whatsapp) && element("li", link("Message on WhatsApp", `https://wa.me/${whatsapp.replace(/\D/g, "")}`), "whatsapp"),
     has(email) && element("li", link(email, `mailto:${email.trim()}`)),
     ...webLinks(links),
   ]);
+  messageForm(email);
 }
 
 fetch(local(PROFILE))

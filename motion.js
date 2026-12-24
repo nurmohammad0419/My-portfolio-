@@ -109,18 +109,24 @@ function leanIdCard() {
 function raiseHeadings() {
   for (const heading of document.querySelectorAll("h2")) {
     const text = heading.textContent;
-    const letters = [...text].map((letter) => {
-      const span = document.createElement("span");
-      span.className = "letter";
-      span.textContent = letter;
-      return span;
-    });
-    // Screen readers get the word, not the letters
-    const word = document.createElement("span");
-    word.setAttribute("aria-hidden", "true");
-    word.append(...letters);
+    const letters = [];
+    // Screen readers get the text, not the letters. Lines still break only between words.
+    const shown = document.createElement("span");
+    shown.setAttribute("aria-hidden", "true");
+    for (const part of text.split(" ")) {
+      const word = document.createElement("span");
+      word.className = "word";
+      for (const letter of part) {
+        const span = document.createElement("span");
+        span.className = "letter";
+        span.textContent = letter;
+        word.append(span);
+        letters.push(span);
+      }
+      shown.append(word, " ");
+    }
     heading.setAttribute("aria-label", text);
-    heading.replaceChildren(word);
+    heading.replaceChildren(shown);
     onScroll(() => {
       const seen = (screen - (place(heading).top - scrolled)) / screen;
       if (seen < -0.2 || seen > 1.3) return;
@@ -275,7 +281,8 @@ if (!calm.matches) {
   moveBoxes(".trail article", "sprout", 0.95);
   moveBoxes("#experience article", "unfold");
   moveBoxes(".floating article", "fly");
-  moveBoxes(".about, .skills, .facts > div, .contact", "swing");
+  moveBoxes(".papers article", "unfold");
+  moveBoxes(".about, .skills, .facts > div, .contact, .message", "swing");
   gatherSkills();
 }
 // The font and the pictures can still move things after the first look

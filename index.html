@@ -5,6 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Nur Mohammad | Plumbing Supervisor</title>
   <meta name="description" content="Nur Mohammad, Plumbing Supervisor in Saudi Arabia. MEP and plumbing projects, experience, skills and contact.">
+  <!-- What WhatsApp, LinkedIn and others show when the link is shared. They need full addresses. -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nurmohammad0419.github.io/My-portfolio-/">
+  <meta property="og:title" content="Nur Mohammad | Plumbing Supervisor">
+  <meta property="og:description" content="MEP and plumbing works in Saudi Arabia, including the NEOM Green Hydrogen Project, Red Sea Global and KAFD.">
+  <meta property="og:image" content="https://nurmohammad0419.github.io/My-portfolio-/content/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Portrait of Nur Mohammad, Plumbing Supervisor, in front of mountains and a lake">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="styles.css">
   <script src="site.js" defer></script>
@@ -63,7 +73,10 @@
           <h1 data-field="name">Nur Mohammad</h1>
           <p class="profession" data-field="profession"></p>
           <p class="place" data-field="place"></p>
-          <a class="button" href="#contact">Get in touch</a>
+          <div class="buttons">
+            <a class="button" href="#contact">Get in touch</a>
+            <a class="button light" data-field="cv" hidden>Download CV</a>
+          </div>
         </div>
       </div>
       <div class="about" data-field="intro"></div>
@@ -92,10 +105,6 @@
       <ul class="skills" data-field="skills"></ul>
       <div class="facts">
         <div>
-          <h3>Education</h3>
-          <ul data-field="education"></ul>
-        </div>
-        <div>
           <h3>Software</h3>
           <ul data-field="technicalSkills"></ul>
         </div>
@@ -103,18 +112,34 @@
           <h3>Languages</h3>
           <ul data-field="languages"></ul>
         </div>
-        <div>
-          <h3>Licences</h3>
-          <ul data-field="licenses"></ul>
-        </div>
       </div>
+    </section>
+
+    <section id="certificates" data-view="oasis">
+      <h2>Certificates &amp; licences</h2>
+      <div class="records papers" data-field="certificates"></div>
     </section>
 
     <section id="contact" data-view="sea">
       <h2>Contact</h2>
-      <ul class="contact" data-field="contact"></ul>
+      <div class="reach">
+        <ul class="contact" data-field="contact"></ul>
+        <form class="message" id="message" hidden>
+          <h3>Send a message</h3>
+          <label>Your name <input name="name" autocomplete="name" required maxlength="100"></label>
+          <label>Message <textarea name="message" rows="4" required maxlength="3000"></textarea></label>
+          <button class="button">Write in email app</button>
+          <p role="status"></p>
+        </form>
+      </div>
     </section>
   </main>
+
+  <dialog class="viewer" aria-label="Photo">
+    <form method="dialog"><button aria-label="Close">×</button></form>
+    <img alt="">
+    <p></p>
+  </dialog>
 
   <a class="to-top" href="#top" aria-label="Back to top">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5 11.5l7-7 7 7"/></svg>
