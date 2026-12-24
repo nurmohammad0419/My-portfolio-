@@ -13,7 +13,6 @@ const BANGLA_LABELS = {
   projects: "প্রজেক্ট",
   experience: "অভিজ্ঞতা",
   websites: "ওয়েবসাইট",
-  websitesAndBots: "ওয়েবসাইট ও বট",
   skills: "দক্ষতা",
   contact: "যোগাযোগ",
   getInTouch: "যোগাযোগ করুন",
@@ -30,14 +29,12 @@ const BANGLA_LABELS = {
 const TEXT = {
   en: {
     present: "Present",
-    types: { website: "Website", bot: "Bot" },
     inLanguages: (names) => `In ${names}`,
     portrait: (name) => `Portrait of ${name}`,
     description: (name) => `${name}: projects, experience, skills and contact.`,
   },
   bn: {
     present: "বর্তমান",
-    types: { website: "ওয়েবসাইট", bot: "বট" },
     inLanguages: (names) => `ভাষা: ${names}`,
     portrait: (name) => `${name}-এর ছবি`,
     description: (name) => `${name}: প্রজেক্ট, অভিজ্ঞতা, দক্ষতা ও যোগাযোগ।`,
@@ -106,11 +103,10 @@ function record(title, item) {
   ]);
 }
 
-function digitalRecord({ name, type, url, description, languages = [], links = [] }) {
+function digitalRecord({ name, url, description, languages = [], links = [] }) {
   const languageNames = joined(languages, ", ");
   const channels = webLinks(links);
   return element("article", [
-    element("p", text.types[type] ?? "", "when"),
     element("div", [
       element("h3", isWebLink(url) ? link(name, url) : name),
       languageNames && element("p", text.inLanguages(languageNames), "where"),

@@ -261,18 +261,6 @@
           "url": "https://www.tiktok.com/@gospotguide"
         }
       ]
-    },
-    {
-      "name": "iqamly bot studio",
-      "type": "bot",
-      "description": "iqamly-র গাইড ও খবর থেকে সৌদি প্রবাসী কর্মীদের জন্য বাংলা টিউটোরিয়াল ভিডিও, প্রতিদিনের রিয়াল ও সোনার দামের ভিডিও এবং Shorts বানায়।",
-      "links": []
-    },
-    {
-      "name": "GoSpotGuide bot studio",
-      "type": "bot",
-      "description": "GoSpotGuide-এর তথ্য থেকে সৌদি আরবের বিভিন্ন জায়গা নিয়ে ইংরেজি ভ্রমণ ভিডিও ও Shorts বানায়।",
-      "links": []
     }
   ]
 }

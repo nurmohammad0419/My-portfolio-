@@ -261,18 +261,6 @@
           "url": "https://www.tiktok.com/@gospotguide"
         }
       ]
-    },
-    {
-      "name": "iqamly bot studio",
-      "type": "bot",
-      "description": "Makes Bangla how-to videos, daily riyal and gold rate videos, and Shorts for expat workers in Saudi Arabia, using iqamly guides and news.",
-      "links": []
-    },
-    {
-      "name": "GoSpotGuide bot studio",
-      "type": "bot",
-      "description": "Makes English travel videos and Shorts about places in Saudi Arabia, using information from GoSpotGuide.",
-      "links": []
     }
   ]
 }
