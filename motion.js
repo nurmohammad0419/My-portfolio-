@@ -86,6 +86,12 @@ function followScenery() {
   else addEventListener("load", ready);
 }
 
+/** The button back to the top appears once the opening screen is behind the reader. */
+function offerTop() {
+  const button = document.querySelector(".to-top");
+  onScroll(() => button.classList.toggle("shown", scrolled > screen * 0.8));
+}
+
 /** The opening card leans back and fades as it scrolls off. */
 function leanIdCard() {
   const card = document.querySelector(".id-card");
@@ -261,6 +267,7 @@ function gatherSkills() {
 }
 
 followScenery();
+offerTop();
 layPipe();
 if (!calm.matches) {
   leanIdCard();
