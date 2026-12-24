@@ -54,11 +54,13 @@ function record(title, item) {
   const where = joined([item.organization, item.location], ", ");
   const highlights = listItems(item.highlights);
   return element("article", [
-    element("h3", isWebLink(item.link) ? link(title, item.link) : title),
-    where && element("p", where, "where"),
     element("p", joined([item.start, item.end].map(formatDate), " – "), "when"),
-    has(item.description) && element("p", item.description),
-    highlights.length > 0 && element("ul", highlights, "highlights"),
+    element("div", [
+      element("h3", isWebLink(item.link) ? link(title, item.link) : title),
+      where && element("p", where, "where"),
+      has(item.description) && element("p", item.description),
+      highlights.length > 0 && element("ul", highlights),
+    ]),
   ]);
 }
 
@@ -66,17 +68,18 @@ function digitalRecord({ name, url, description, languages = [], links = [] }) {
   const languageNames = joined(languages, ", ");
   const channels = webLinks(links);
   return element("article", [
-    element("h3", isWebLink(url) ? link(name, url) : name),
-    languageNames && element("p", `In ${languageNames}`, "where"),
-    has(description) && element("p", description),
-    channels.length > 0 && element("ul", channels, "channels"),
+    element("div", [
+      element("h3", isWebLink(url) ? link(name, url) : name),
+      languageNames && element("p", `In ${languageNames}`, "where"),
+      has(description) && element("p", description),
+      channels.length > 0 && element("ul", channels, "channels"),
+    ]),
   ]);
 }
 
 function photo(profile) {
   if (!has(profile.photo)) return null;
   const image = element("img");
-  image.loading = "lazy";
   image.src = local(profile.photo);
   image.alt = has(profile.name) ? `Portrait of ${profile.name}` : "";
   return image;
@@ -89,8 +92,7 @@ function render(profile) {
     document.querySelector('meta[name="description"]').content =
       `${joined([profile.name, profile.profession], ", ")}: projects, experience, skills and contact.`;
   }
-  fill("profession", joined([profile.profession], ""));
-  fill("work", joined([profile.profession, profile.tagline], ", "));
+  fill("profession", joined([profile.profession, profile.tagline], ", "));
   fill("place", joined([profile.location], ""));
   fill("intro", joined([profile.intro], ""));
   fill("photo", photo(profile));
@@ -119,33 +121,6 @@ function render(profile) {
   ]);
 }
 
-const started = [];
-const mark = (step) => started.push(`${step}: ${(performance.now() / 1000).toFixed(1)} s`);
-
-/** Opened with ?check, the page says how the 3D did on this device. */
-function showCheck(result) {
-  if (!new URLSearchParams(location.search).has("check")) return;
-  const size = `${innerWidth} x ${innerHeight}, ${devicePixelRatio}x`;
-  document.querySelector(".check")?.remove();
-  document.body.append(element("pre", [`3D: ${result}`, ...started, size, navigator.userAgent].join("\n"), "check"));
-}
-
-async function start3D(profile) {
-  try {
-    const { startWorld } = await import("./world/world.js");
-    mark("3D files");
-    // The signs in the 3D world are painted with this font
-    await document.fonts.load('800 40px "Anek Bangla"').catch(() => {});
-    await startWorld(profile, (state) => {
-      mark(state);
-      showCheck(state);
-    });
-  } catch (error) {
-    console.warn("No 3D world, so the pictures stay", error);
-    showCheck(`failed, ${error}`);
-  }
-}
-
 fetch(local(PROFILE))
   .then((response) => {
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
@@ -153,8 +128,8 @@ fetch(local(PROFILE))
   })
   .then((profile) => {
     render(profile);
-    mark("text");
-    start3D(profile);
+    // The page is complete without this, so a failure here is harmless
+    import("./motion.js").catch((error) => console.warn("No 3D cards", error));
   })
   .catch((error) => {
     console.error(`Could not load ${PROFILE}`, error);
