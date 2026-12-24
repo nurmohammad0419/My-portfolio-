@@ -13,7 +13,7 @@
 1. যে Gmail অ্যাকাউন্টের জন্য চান, সেটিতে সাইন ইন করে <https://script.google.com> খুলুন। **New project** চাপুন।
 2. বাঁ পাশের গিয়ার চিহ্নে (**Project Settings**) গিয়ে **Show "appsscript.json" manifest file in editor** ঘরে টিক দিন।
 3. বাঁ পাশের `< >` চিহ্নে (**Editor**) ফিরে যান। `Code.gs` ফাইলের সব লেখা মুছে এই ফোল্ডারের [Code.gs](Code.gs)-এর পুরো লেখা বসান।
-4. `appsscript.json` ফাইলেও একইভাবে [appsscript.json](appsscript.json)-এর পুরো লেখা বসান। সময় বাংলাদেশের ধরা আছে। ভারতে থাকলে `Asia/Dhaka` বদলে `Asia/Kolkata` লিখুন।
+4. `appsscript.json` ফাইলেও একইভাবে [appsscript.json](appsscript.json)-এর পুরো লেখা বসান। সময় সৌদি আরবের ধরা আছে। বাংলাদেশের সময়ে চাইলে `Asia/Riyadh` বদলে `Asia/Dhaka` লিখুন।
 5. সেভ করুন (Ctrl+S)। এবার `Code.gs` খুলে ওপরের তালিকা থেকে **start** বেছে **Run** চাপুন।
 6. Google অনুমতি চাইবে। "Google hasn't verified this app" দেখালে ভয়ের কিছু নেই, কারণ অ্যাপটি আপনার নিজের বানানো। **Advanced** চেপে এগিয়ে যান, তারপর অনুমতি দিন।
 7. নিচে **Execution log**-এ তালিকার লিংক আসবে। Doc-টির নাম **আমার জরুরি ইমেইল**, Google Drive-এও পাবেন।

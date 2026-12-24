@@ -73,7 +73,7 @@ function load(messages = [], { failDoc = false } = {}) {
         return b;
       },
     },
-    Session: { getScriptTimeZone: () => 'Asia/Dhaka' },
+    Session: { getScriptTimeZone: () => 'Asia/Riyadh' },
     Utilities: { formatDate: (d) => d.toISOString() },
   });
   vm.runInContext(code + '\n;globalThis.SETTINGS = SETTINGS;', context);
