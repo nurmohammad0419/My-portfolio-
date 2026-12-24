@@ -50,18 +50,34 @@ function formatDate(value) {
   return new Intl.DateTimeFormat("en-US", options).format(Date.UTC(year, (month ?? 1) - 1));
 }
 
+/** A box that shows its head, and the rest when it is opened. Wide screens start with it open. */
+function foldable(head, rest) {
+  const box = element("details", [element("summary", element("div", head)), element("div", rest, "rest")]);
+  box.open = matchMedia("(min-width: 56.01rem)").matches;
+  return box;
+}
+
 function record(title, item) {
   const where = joined([item.organization, item.location], ", ");
   const highlights = listItems(item.highlights);
-  return element("article", [
+  const head = [
     element("p", joined([item.start, item.end].map(formatDate), " – "), "when"),
-    element("div", [
-      element("h3", isWebLink(item.link) ? link(title, item.link) : title),
-      where && element("p", where, "where"),
-      has(item.description) && element("p", item.description),
-      highlights.length > 0 && element("ul", highlights),
-    ]),
-  ]);
+    element("h3", isWebLink(item.link) ? link(title, item.link) : title),
+    where && element("p", where, "where"),
+  ];
+  const rest = [
+    has(item.description) && element("p", item.description),
+    highlights.length > 0 && element("ul", highlights),
+  ].filter(Boolean);
+  return element("article", rest.length > 0 ? foldable(head, rest) : head);
+}
+
+/** The first sentence, with the others folded away. */
+function introduction(text) {
+  if (!has(text)) return null;
+  const first = text.trim().match(/^.+?[.!?](?=\s)/)?.[0];
+  if (!first) return element("p", text);
+  return foldable(element("p", first), element("p", text.trim().slice(first.length).trim()));
 }
 
 function digitalRecord({ name, url, description, languages = [], links = [] }) {
@@ -94,7 +110,7 @@ function render(profile) {
   }
   fill("profession", joined([profile.profession, profile.tagline], ", "));
   fill("place", joined([profile.location], ""));
-  fill("intro", joined([profile.intro], ""));
+  fill("intro", introduction(profile.intro));
   fill("photo", photo(profile));
 
   fill("projects", (profile.projects ?? []).filter(({ name }) => has(name))
