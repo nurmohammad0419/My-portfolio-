@@ -1,0 +1,278 @@
+{
+  "_note": "এই ফাইল থেকে সাইট ও এজেন্ট তথ্য পড়বে। যে মান \"TODO:\" দিয়ে শুরু, সেটি এখনো পাওয়া যায়নি; সাইটে দেখাবেন না। রিপোজিটরিটি পাবলিক, তাই বাসার ঠিকানা, ফোন নম্বর, পাসওয়ার্ড বা API key এখানে রাখবেন না।",
+  "site": {
+    "language": "en",
+    "languages": [
+      "en",
+      "bn"
+    ]
+  },
+  "name": "Nur Mohammad",
+  "profession": "Plumbing Supervisor",
+  "tagline": "MEP & Plumbing Works",
+  "location": "Riyadh, Saudi Arabia",
+  "intro": "Results-driven Plumbing Supervisor with 9+ years of MEP and plumbing experience in Saudi Arabia on giga-projects including the NEOM Green Hydrogen Project (Air Products / L&T), Red Sea Global and King Abdullah Financial District (KAFD), as well as royal palaces, hospitals and hotels. Experienced in supervising plumbing systems, water supply, drainage, sewage, HDPE firefighting and irrigation networks from installation through pressure testing, inspection and handover. Strong in manpower planning, shop drawing reading, QA/QC coordination and HSE compliance, delivering work safely, on schedule and to specification.",
+  "photo": "content/photo.webp",
+  "skills": [
+    "Plumbing & Site Supervision",
+    "Manpower Planning & Crew Leadership",
+    "Water Supply & Distribution Systems",
+    "Drainage, Sewage & Storm Water",
+    "HDPE, UPVC, PPR, CPVC & GI Piping",
+    "Butt Fusion, Electrofusion & Threading",
+    "Fire Hydrants, Sprinklers & FHC",
+    "Irrigation Networks & Valves",
+    "Sanitary Fixtures & Grease Interceptors",
+    "Chilled Water, FCU / AHU Valve Packages",
+    "Hydrostatic / Pressure Testing",
+    "Shop Drawings & Isometrics",
+    "QA/QC Inspections (RFI / WIR)",
+    "Material Take-Off & Control",
+    "HSE, Permit to Work & Toolbox Talks"
+  ],
+  "technicalSkills": [
+    "MS Office",
+    "MS Excel",
+    "Adobe Acrobat",
+    "AutoCAD (reading and marking up plumbing drawings)"
+  ],
+  "languages": [
+    "English",
+    "Arabic",
+    "Hindi",
+    "Bangla"
+  ],
+  "licenses": [
+    "Valid Saudi Driving License"
+  ],
+  "experience": [
+    {
+      "role": "Plumbing Supervisor",
+      "organization": "National Alliance for Contracting Co.",
+      "location": "Al-Bada, Tabuk Region, KSA",
+      "start": "2026-06",
+      "end": "present",
+      "highlights": [
+        "Supervise all plumbing, drainage and water supply works for the Wind Balance of Plant (BOP) facilities.",
+        "Plan daily activities, allocate manpower and materials, and track progress against the site schedule.",
+        "Ensure installations follow approved shop drawings, method statements and project specifications.",
+        "Coordinate inspections and pressure testing with L&T QA/QC engineers and close out snag lists.",
+        "Enforce site HSE rules, permits to work and daily toolbox talks for the plumbing crew."
+      ]
+    },
+    {
+      "role": "Plumbing Supervisor",
+      "organization": "Larsen & Toubro (L&T)",
+      "location": "Duba, NEOM, KSA",
+      "start": "2025-11",
+      "end": "2026-05",
+      "highlights": [
+        "Supervised plumbing and utility piping works for plant buildings and infrastructure.",
+        "Led plumber crews on installation of water supply, drainage and sanitary systems.",
+        "Organised material requests, checked deliveries and kept work fronts open for other trades.",
+        "Supported testing, inspection requests and handover documentation.",
+        "Maintained a zero-incident safety record within the plumbing team."
+      ]
+    },
+    {
+      "role": "Mechanical Foreman",
+      "organization": "First Fix",
+      "location": "Saudi Arabia",
+      "start": "2022-02",
+      "end": "2025-10",
+      "highlights": [
+        "Led plumbing and mechanical crews across five MEP projects, assigning daily tasks and monitoring quality and progress."
+      ]
+    },
+    {
+      "role": "Plumber (MEP)",
+      "organization": "ABV Rock Group Ltd",
+      "location": "Jeddah, KSA",
+      "start": "2018-06",
+      "end": "2022-03",
+      "highlights": [
+        "Installed all plumbing sleeves and under-slab drainage and water supply lines for hospital and residential buildings.",
+        "Villas: installed firefighting pipelines, sprinklers, fire hose cabinets, chilled water lines, FCU valve packages, roof drains and complete sanitary fittings."
+      ]
+    },
+    {
+      "role": "MEP Fitter",
+      "organization": "Moassasa Hamid Abdur Rahman",
+      "location": "Saudi Arabia",
+      "start": "2017-02",
+      "end": "2018-06",
+      "highlights": []
+    }
+  ],
+  "education": [
+    {
+      "degree": "HSC – Humanities",
+      "institution": "Govt. Chagalnaiya College",
+      "year": "2015"
+    },
+    {
+      "degree": "SSC – Science",
+      "institution": "Govt. Alia Madrasha",
+      "year": "2012"
+    }
+  ],
+  "projects": [
+    {
+      "name": "NEOM Green Hydrogen Project – Grid & Generation Packages, Wind BOP",
+      "location": "Al-Bada",
+      "organization": "National Alliance for Contracting Co.",
+      "start": "2026-06",
+      "end": "present",
+      "description": "Main contractor: Larsen & Toubro Saudi Arabia LLC. Client: Air Products."
+    },
+    {
+      "name": "NEOM Green Hydrogen Plant",
+      "location": "Duba, NEOM",
+      "organization": "Larsen & Toubro (L&T)",
+      "start": "2025-11",
+      "end": "2026-05",
+      "description": "Client: Air Products."
+    },
+    {
+      "name": "Red Sea Global – Shura Island",
+      "location": "Umluj",
+      "organization": "First Fix",
+      "start": "2023-11",
+      "end": "2025-10",
+      "description": "Installed HDPE firefighting and irrigation pipelines with fire hydrants, wash-outs, air valves, flow meters and gate valves."
+    },
+    {
+      "name": "King Abdullah Financial District (KAFD)",
+      "location": "Riyadh",
+      "organization": "First Fix",
+      "start": "2023-06",
+      "end": "2023-11",
+      "description": "Installed fire gate valves for pendent sprinklers, new chilled water routes for AHUs/FCUs, valve packages and upgraded heat exchangers."
+    },
+    {
+      "name": "Al Salam Royal Palace Island 1 & 2",
+      "location": "Jeddah",
+      "organization": "First Fix",
+      "start": "2022-11",
+      "end": "2023-06",
+      "description": "Installed water supply and return lines, cooling towers with chillers and the chiller pump room."
+    },
+    {
+      "name": "Ad Diriyah Royal Palace",
+      "location": "Riyadh",
+      "organization": "First Fix",
+      "start": "2022-08",
+      "end": "2022-11",
+      "description": "Installed drainage and water supply pipes, roof drains, sanitary fixtures and grease interceptors."
+    },
+    {
+      "name": "Prince Badar Villa",
+      "location": "Ad Diriyah, Riyadh",
+      "organization": "First Fix",
+      "start": "2022-03",
+      "end": "2022-08",
+      "description": "Installed drainage and water supply pipes, roof drains, sanitary fixtures and grease interceptors."
+    },
+    {
+      "name": "MOI SFMC – Dhahban",
+      "location": "Jeddah",
+      "organization": "ABV Rock Group Ltd",
+      "start": "2018-06",
+      "end": "2022-03",
+      "description": "Hospital, residential, villas and utilities buildings."
+    },
+    {
+      "name": "Radisson Blu Hotel – Diplomatic Quarter",
+      "location": "Riyadh",
+      "organization": "Moassasa Hamid Abdur Rahman",
+      "start": "2017-09",
+      "end": "2018-06",
+      "description": "Installed firefighting pipes, sprinklers, chilled water valve packages and FCUs."
+    },
+    {
+      "name": "King Khalid University – Khamis Mushait",
+      "location": "Abha",
+      "organization": "Moassasa Hamid Abdur Rahman",
+      "start": "2017-02",
+      "end": "2017-09",
+      "description": "Installed and tested firefighting pipes and sprinklers; installed chilled water valve packages, FCUs and AHUs."
+    }
+  ],
+  "contact": {
+    "email": "nurmohammad0419@gmail.com",
+    "links": [
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/nur-mohammad-527206212"
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/nurmohammad0419"
+      }
+    ]
+  },
+  "digitalProjects": [
+    {
+      "name": "iqamly",
+      "type": "website",
+      "url": "https://iqamly.com/",
+      "description": "Free step-by-step guides and tools for Saudi services such as Absher, Qiwa and iqama.",
+      "languages": [
+        "English",
+        "Bangla",
+        "Hindi",
+        "Urdu"
+      ],
+      "links": [
+        {
+          "label": "YouTube",
+          "url": "https://www.youtube.com/@iqamly"
+        },
+        {
+          "label": "Facebook",
+          "url": "https://www.facebook.com/iqamly"
+        },
+        {
+          "label": "TikTok",
+          "url": "https://www.tiktok.com/@iqamly"
+        },
+        {
+          "label": "WhatsApp",
+          "url": "https://whatsapp.com/channel/0029VbEsfMMJ3jv72wvTac01"
+        }
+      ]
+    },
+    {
+      "name": "GoSpotGuide",
+      "type": "website",
+      "url": "https://gospotguide.com/",
+      "description": "Travel guides, spot by spot: history, photos, opening hours, tickets and how to get there. Live for Saudi Arabia and Türkiye.",
+      "links": [
+        {
+          "label": "YouTube",
+          "url": "https://www.youtube.com/@gospotguide"
+        },
+        {
+          "label": "Facebook",
+          "url": "https://www.facebook.com/gospotguide"
+        },
+        {
+          "label": "TikTok",
+          "url": "https://www.tiktok.com/@gospotguide"
+        }
+      ]
+    },
+    {
+      "name": "iqamly bot studio",
+      "type": "bot",
+      "description": "Makes Bangla how-to videos, daily riyal and gold rate videos, and Shorts for expat workers in Saudi Arabia, using iqamly guides and news.",
+      "links": []
+    },
+    {
+      "name": "GoSpotGuide bot studio",
+      "type": "bot",
+      "description": "Makes English travel videos and Shorts about places in Saudi Arabia, using information from GoSpotGuide.",
+      "links": []
+    }
+  ]
+}
