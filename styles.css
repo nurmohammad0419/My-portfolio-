@@ -20,8 +20,10 @@
   --line: #ccd2dc;
   --red: #c8321c;
   --gutter: clamp(1.25rem, 6vw, 6rem);
-  --pipe: clamp(6px, .8vw, 10px);
-  --branch: clamp(2.25rem, 7vw, 6rem);
+  --pipe: 30px;
+  --riser: calc(var(--gutter) + 15px);
+  --text: calc(var(--gutter) + 6rem);
+  --band: 15rem;
 }
 
 *, ::before, ::after { box-sizing: border-box; margin: 0; }
@@ -29,6 +31,7 @@
 html { scroll-behavior: smooth; }
 
 body {
+  position: relative;
   background: var(--paper);
   color: var(--ink);
   font: 400 1.125rem/1.6 "Anek Bangla", system-ui, sans-serif;
@@ -63,11 +66,11 @@ ul { list-style: none; padding: 0; }
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 2.5rem clamp(2rem, 6vw, 6rem);
-  padding: clamp(1.5rem, 5vw, 4rem) var(--gutter) clamp(3rem, 7vw, 5.5rem);
+  padding: clamp(1.5rem, 5vw, 4rem) var(--gutter) clamp(1.5rem, 3vw, 3rem);
 }
 .intro > div:first-child { flex: 1 1 24rem; min-width: 0; }
 .intro:has(.photo:not([hidden])) h1 { font-size: clamp(3.25rem, 8vw, 8.5rem); }
-.photo { flex: 0 1 20rem; align-self: flex-start; aspect-ratio: 1; }
+.photo { flex: 0 1 19rem; margin: 3.5rem 3.5rem 0; align-self: flex-start; aspect-ratio: 1; }
 .photo img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .profession { margin-top: 1.25rem; font-size: clamp(1.5rem, 3vw, 2.125rem); font-weight: 600; line-height: 1.3; }
 .place { color: var(--soft); font-size: 1.25rem; }
@@ -85,47 +88,32 @@ ul { list-style: none; padding: 0; }
 .notice { padding: 0 var(--gutter) 3rem; font-weight: 600; }
 
 /* The pipe: it enters from the right, runs down past every section with a
-   valve on each branch, and ends in an elbow at the last heading. */
+   branch above each heading, and ends at the last one. scene.js draws it in 3D
+   along these same lines; the flat version below shows until that is ready. */
 section {
   position: relative;
-  margin-left: var(--gutter);
-  padding: 0 var(--gutter) clamp(3.5rem, 8vw, 6rem) var(--branch);
+  padding: 0 var(--gutter) clamp(2.5rem, 6vw, 4.5rem) var(--text);
 }
-section::before {
+.band { height: var(--band); margin-left: calc(-1 * var(--text)); margin-right: calc(-1 * var(--gutter)); }
+.band::before, section::before {
   content: "";
   position: absolute;
-  inset: 0 auto 0 0;
-  border: 0 solid var(--red);
-  border-left-width: var(--pipe);
-}
-#projects { padding-top: clamp(3.5rem, 8vw, 6rem); }
-#projects::before { right: 0; border-top-width: var(--pipe); border-top-left-radius: 1.75rem; pointer-events: none; }
-
-h2 { position: relative; margin-bottom: 1.5rem; }
-h2::before, h2::after {
-  content: "";
-  position: absolute;
-  top: .42em;
-  right: 100%;
+  left: calc(var(--riser) - var(--pipe) / 2);
   background: var(--red);
-  transform: translateY(-50%);
 }
-h2::before { width: calc(var(--branch) - .3em); height: var(--pipe); margin-right: .3em; }
-h2::after {
-  width: calc(var(--pipe) * 3.4);
-  height: calc(var(--pipe) * 2.6);
-  margin-right: calc((var(--branch) - var(--pipe) * 3.4) / 2);
-  clip-path: polygon(0 0, 50% 35%, 100% 0, 100% 100%, 50% 65%, 0 100%);
-}
+.band::before { top: calc((var(--band) - var(--pipe)) / 2); right: 0; height: var(--pipe); }
+section::before { top: 0; bottom: 0; width: var(--pipe); }
+#projects::before { top: calc((var(--band) - var(--pipe)) / 2); }
+#contact::before { bottom: auto; height: calc(var(--band) / 2); }
+.has-3d .band::before, .has-3d section::before { content: none; }
 
-#contact::before {
-  bottom: auto;
-  width: calc(var(--branch) - .6rem);
-  height: calc(clamp(2rem, 5vw, 3.25rem) * .42 + var(--pipe) / 2);
-  border-bottom-width: var(--pipe);
-  border-bottom-left-radius: clamp(1rem, 2vw, 1.6rem);
-}
-#contact h2::before, #contact h2::after { content: none; }
+.scene { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.scene canvas { display: block; will-change: transform; }
+/* Measures the screen without the browser bars that come and go on phones */
+.scene-probe { position: absolute; top: 0; left: var(--riser); width: 0; height: 100vh; height: 100lvh; visibility: hidden; pointer-events: none; }
+
+main { overflow-x: clip; }
+h2 { margin-bottom: 1.5rem; }
 
 .records article {
   display: grid;
@@ -157,13 +145,34 @@ h2::after {
 
 [hidden] { display: none; }
 
-@media (max-width: 50rem) {
+@media (max-width: 49.99rem) {
+  :root {
+    --pipe: 20px;
+    --riser: 1.25rem;
+    --text: 3.25rem;
+    --band: 10.5rem;
+  }
   .records article { grid-template-columns: minmax(0, 1fr); }
   nav { gap: 0 .9rem; font-size: 1rem; }
   .languages { font-size: 1rem; }
   .intro { flex-direction: column; }
   .intro > div:first-child { flex: none; }
-  .photo { order: -1; flex: none; width: 9rem; }
+  .photo { order: -1; flex: none; width: 10.5rem; margin: 2rem 0 1.75rem 2rem; }
+}
+
+/* Entries tip up into place as they scroll in, where the browser can do it */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .records article, .facts > div {
+      animation: tip-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+      transform-origin: 50% 100%;
+    }
+  }
+}
+@keyframes tip-up {
+  from { transform: perspective(60rem) rotateX(-38deg) translateY(2rem); opacity: .2; }
 }
 
 @media (prefers-reduced-motion: reduce) {

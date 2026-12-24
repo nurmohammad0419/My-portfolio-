@@ -174,7 +174,11 @@ fetch(LANGUAGES[language].file)
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     return response.json();
   })
-  .then(render)
+  .then((profile) => {
+    render(profile);
+    // The page is complete without the 3D pipework, so a failure here is harmless
+    import("./scene.js").catch((error) => console.warn("No 3D scene", error));
+  })
   .catch((error) => {
     console.error(`Could not load ${LANGUAGES[language].file}`, error);
     for (const section of document.querySelectorAll("main > section")) section.hidden = true;
