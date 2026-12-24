@@ -51,13 +51,11 @@ function record(title, item) {
   const where = joined([item.organization, item.location], ", ");
   const highlights = listItems(item.highlights);
   return element("article", [
+    element("h3", isWebLink(item.link) ? link(title, item.link) : title),
+    where && element("p", where, "where"),
     element("p", joined([item.start, item.end].map(formatDate), " – "), "when"),
-    element("div", [
-      element("h3", isWebLink(item.link) ? link(title, item.link) : title),
-      where && element("p", where, "where"),
-      has(item.description) && element("p", item.description),
-      highlights.length > 0 && element("ul", highlights),
-    ]),
+    has(item.description) && element("p", item.description),
+    highlights.length > 0 && element("ul", highlights, "highlights"),
   ]);
 }
 
@@ -65,12 +63,10 @@ function digitalRecord({ name, url, description, languages = [], links = [] }) {
   const languageNames = joined(languages, ", ");
   const channels = webLinks(links);
   return element("article", [
-    element("div", [
-      element("h3", isWebLink(url) ? link(name, url) : name),
-      languageNames && element("p", `In ${languageNames}`, "where"),
-      has(description) && element("p", description),
-      channels.length > 0 && element("ul", channels, "channels"),
-    ]),
+    element("h3", isWebLink(url) ? link(name, url) : name),
+    languageNames && element("p", `In ${languageNames}`, "where"),
+    has(description) && element("p", description),
+    channels.length > 0 && element("ul", channels, "channels"),
   ]);
 }
 
@@ -89,7 +85,8 @@ function render(profile) {
     document.querySelector('meta[name="description"]').content =
       `${joined([profile.name, profile.profession], ", ")}: projects, experience, skills and contact.`;
   }
-  fill("profession", joined([profile.profession, profile.tagline], ", "));
+  fill("profession", joined([profile.profession], ""));
+  fill("work", joined([profile.profession, profile.tagline], ", "));
   fill("place", joined([profile.location], ""));
   fill("intro", joined([profile.intro], ""));
   fill("photo", photo(profile));
@@ -118,19 +115,32 @@ function render(profile) {
   ]);
 }
 
+// The sections leave room for the 3D world. Without WebGL they close up to a plain page.
+const page = document.documentElement.classList;
+if (document.createElement("canvas").getContext("webgl2")) page.add("has-world");
+
 fetch(PROFILE)
   .then((response) => {
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     return response.json();
   })
-  .then((profile) => {
+  .then(async (profile) => {
     render(profile);
-    // The page is complete without these two, so a failure here is harmless
-    import("./motion.js").catch((error) => console.warn("No 3D cards", error));
-    import("./scene.js").catch((error) => console.warn("No 3D background", error));
+    if (!page.contains("has-world")) return;
+    try {
+      const [{ startWorld }] = await Promise.all([
+        import("./world/world.js"),
+        document.fonts.load('800 40px "Anek Bangla"'), // The signs are painted with it
+      ]);
+      startWorld(profile);
+    } catch (error) {
+      console.warn("No 3D world", error);
+      page.remove("has-world");
+    }
   })
   .catch((error) => {
     console.error(`Could not load ${PROFILE}`, error);
+    page.remove("has-world");
     for (const section of document.querySelectorAll("main > section")) section.hidden = true;
     document.getElementById("notice").hidden = false;
   });
