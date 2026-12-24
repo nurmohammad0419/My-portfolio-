@@ -1,49 +1,7 @@
-// Fills the page from the profile file of the chosen language. Empty values and
-// values that still start with "TODO:" are left out, along with any block that
-// ends up empty.
+// Fills the page from content/profile.json. Empty values and values that still
+// start with "TODO:" are left out, along with any block that ends up empty.
 
-const LANGUAGES = {
-  en: { file: "content/profile.json", locale: "en-US" },
-  bn: { file: "content/profile.bn.json", locale: "bn-BD" },
-};
-
-// The English labels are the text already in index.html.
-const BANGLA_LABELS = {
-  skip: "মূল লেখায় যান",
-  projects: "প্রজেক্ট",
-  experience: "অভিজ্ঞতা",
-  websites: "ওয়েবসাইট",
-  skills: "দক্ষতা",
-  contact: "যোগাযোগ",
-  getInTouch: "যোগাযোগ করুন",
-  previous: "আগেরটি",
-  pause: "থামান",
-  next: "পরেরটি",
-  education: "শিক্ষা",
-  software: "সফটওয়্যার",
-  languages: "ভাষা",
-  licences: "লাইসেন্স",
-  loadError: "তথ্য আনা যায়নি। পেজটি আবার লোড করুন।",
-};
-
-const TEXT = {
-  en: {
-    present: "Present",
-    inLanguages: (names) => `In ${names}`,
-    portrait: (name) => `Portrait of ${name}`,
-    description: (name) => `${name}: projects, experience, skills and contact.`,
-  },
-  bn: {
-    present: "বর্তমান",
-    inLanguages: (names) => `ভাষা: ${names}`,
-    portrait: (name) => `${name}-এর ছবি`,
-    description: (name) => `${name}: প্রজেক্ট, অভিজ্ঞতা, দক্ষতা ও যোগাযোগ।`,
-  },
-};
-
-const requested = new URLSearchParams(location.search).get("lang");
-const language = Object.hasOwn(LANGUAGES, requested ?? "") ? requested : "en";
-const text = TEXT[language];
+const PROFILE = "content/profile.json";
 
 const has = (value) =>
   typeof value === "string" && value.trim() !== "" && !value.trim().startsWith("TODO:");
@@ -81,25 +39,23 @@ function fill(name, content) {
 
 function formatDate(value) {
   if (!has(value)) return "";
-  if (value.trim().toLowerCase() === "present") return text.present;
+  if (value.trim().toLowerCase() === "present") return "Present";
   const match = value.trim().match(/^(\d{4})(?:-(0[1-9]|1[0-2]))?$/);
   if (!match) return value;
   const [, year, month] = match;
   const options = { year: "numeric", timeZone: "UTC", ...(month && { month: "short" }) };
-  return new Intl.DateTimeFormat(LANGUAGES[language].locale, options).format(Date.UTC(year, (month ?? 1) - 1));
+  return new Intl.DateTimeFormat("en-US", options).format(Date.UTC(year, (month ?? 1) - 1));
 }
 
 function record(title, item) {
   const where = joined([item.organization, item.location], ", ");
   const highlights = listItems(item.highlights);
   return element("article", [
+    element("h3", isWebLink(item.link) ? link(title, item.link) : title),
+    where && element("p", where, "where"),
     element("p", joined([item.start, item.end].map(formatDate), " – "), "when"),
-    element("div", [
-      element("h3", isWebLink(item.link) ? link(title, item.link) : title),
-      where && element("p", where, "where"),
-      has(item.description) && element("p", item.description),
-      highlights.length > 0 && element("ul", highlights),
-    ]),
+    has(item.description) && element("p", item.description),
+    highlights.length > 0 && element("ul", highlights, "highlights"),
   ]);
 }
 
@@ -107,12 +63,10 @@ function digitalRecord({ name, url, description, languages = [], links = [] }) {
   const languageNames = joined(languages, ", ");
   const channels = webLinks(links);
   return element("article", [
-    element("div", [
-      element("h3", isWebLink(url) ? link(name, url) : name),
-      languageNames && element("p", text.inLanguages(languageNames), "where"),
-      has(description) && element("p", description),
-      channels.length > 0 && element("ul", channels, "channels"),
-    ]),
+    element("h3", isWebLink(url) ? link(name, url) : name),
+    languageNames && element("p", `In ${languageNames}`, "where"),
+    has(description) && element("p", description),
+    channels.length > 0 && element("ul", channels, "channels"),
   ]);
 }
 
@@ -120,7 +74,7 @@ function photo(profile) {
   if (!has(profile.photo)) return null;
   const image = element("img");
   image.src = profile.photo;
-  image.alt = has(profile.name) ? text.portrait(profile.name) : "";
+  image.alt = has(profile.name) ? `Portrait of ${profile.name}` : "";
   return image;
 }
 
@@ -129,9 +83,10 @@ function render(profile) {
     fill("name", profile.name);
     document.title = joined([profile.name, profile.profession], " | ");
     document.querySelector('meta[name="description"]').content =
-      text.description(joined([profile.name, profile.profession], ", "));
+      `${joined([profile.name, profile.profession], ", ")}: projects, experience, skills and contact.`;
   }
-  fill("profession", joined([profile.profession, profile.tagline], ", "));
+  fill("profession", joined([profile.profession], ""));
+  fill("work", joined([profile.profession, profile.tagline], ", "));
   fill("place", joined([profile.location], ""));
   fill("intro", joined([profile.intro], ""));
   fill("photo", photo(profile));
@@ -160,27 +115,32 @@ function render(profile) {
   ]);
 }
 
-document.documentElement.lang = language;
-document.querySelector(`.languages a[lang="${language}"]`).setAttribute("aria-current", "true");
-if (language === "bn") {
-  for (const node of document.querySelectorAll("[data-label]")) {
-    node.textContent = BANGLA_LABELS[node.dataset.label];
-  }
-}
+// The sections leave room for the 3D world. Without WebGL they close up to a plain page.
+const page = document.documentElement.classList;
+if (document.createElement("canvas").getContext("webgl2")) page.add("has-world");
 
-fetch(LANGUAGES[language].file)
+fetch(PROFILE)
   .then((response) => {
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     return response.json();
   })
-  .then((profile) => {
+  .then(async (profile) => {
     render(profile);
-    // The page is complete without these two, so a failure here is harmless
-    import("./motion.js").catch((error) => console.warn("No 3D cards", error));
-    import("./scene.js").catch((error) => console.warn("No 3D background", error));
+    if (!page.contains("has-world")) return;
+    try {
+      const [{ startWorld }] = await Promise.all([
+        import("./world/world.js"),
+        document.fonts.load('800 40px "Anek Bangla"'), // The signs are painted with it
+      ]);
+      startWorld(profile);
+    } catch (error) {
+      console.warn("No 3D world", error);
+      page.remove("has-world");
+    }
   })
   .catch((error) => {
-    console.error(`Could not load ${LANGUAGES[language].file}`, error);
+    console.error(`Could not load ${PROFILE}`, error);
+    page.remove("has-world");
     for (const section of document.querySelectorAll("main > section")) section.hidden = true;
     document.getElementById("notice").hidden = false;
   });
