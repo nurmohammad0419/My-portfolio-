@@ -33,6 +33,16 @@ jobs:
           fi
           mkdir _site
           git archive HEAD | tar -x -C _site --exclude='.*' --exclude='*.md' --exclude='agents'
+
+          # Browsers keep files for ten minutes, and an old script next to a new page
+          # breaks it. So each version gets a folder of its own, and index.html points there.
+          # The copies outside the folder serve pages that a browser still has open or kept.
+          version="v-${GITHUB_SHA::12}"
+          cp -r _site "$RUNNER_TEMP/$version"
+          mv "$RUNNER_TEMP/$version" "_site/$version"
+          rm "_site/$version/index.html"
+          sed -i -E "s#(href|src)=\"(styles\.css|site\.js|fonts/)#\1=\"$version/\2#" _site/index.html
+          test "$(grep -c "\"$version/" _site/index.html)" -eq 3
           echo "ready=true" >> "$GITHUB_OUTPUT"
 
       - uses: actions/upload-pages-artifact@v5

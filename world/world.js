@@ -117,9 +117,7 @@ function addWaterway(scene, envMap) {
     ink.fillRect(0, 0, 512, 64);
     for (let i = 0; i < 46; i++) {
       ink.fillStyle = i % 3 ? "rgb(255 255 255 / .55)" : "rgb(0 90 150 / .35)";
-      ink.beginPath();
-      ink.roundRect(((i * 97) % 440) + 6, (i * 23) % 60, 14 + ((i * 31) % 50), 3 + (i % 4), 3);
-      ink.fill();
+      ink.fillRect(((i * 97) % 440) + 6, (i * 23) % 60, 14 + ((i * 31) % 50), 3 + (i % 4));
     }
   });
   flow.wrapS = flow.wrapT = RepeatWrapping;
@@ -492,8 +490,9 @@ export function startWorld(profile) {
     const passed = now - previous;
     previous = now;
     if (!calm.matches) time += Math.min(passed / 1000, 0.05);
-    // A device that cannot keep up gets a slightly softer picture instead of a jerky one
-    slow = passed > 26 && passed < 250 ? slow + 1 : Math.max(0, slow - 1);
+    // A device that cannot keep up gets a slightly softer picture instead of a jerky one.
+    // Phones in Low Power Mode draw 30 pictures a second, which is fine as it is.
+    slow = passed > 40 && passed < 250 ? slow + 1 : Math.max(0, slow - 1);
     if (slow > 40 && sharpness > 1) {
       sharpness = Math.max(1, sharpness - 0.25);
       renderer.setPixelRatio(sharpness);
