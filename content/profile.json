@@ -1,0 +1,46 @@
+{
+  "_note": "এই ফাইল থেকে সাইট ও এজেন্ট তথ্য পড়বে। যে মান \"TODO:\" দিয়ে শুরু, সেটি এখনো পাওয়া যায়নি; সাইটে দেখাবেন না। রিপোজিটরিটি পাবলিক, তাই বাসার ঠিকানা, ফোন নম্বর, পাসওয়ার্ড বা API key এখানে রাখবেন না।",
+  "site": {
+    "language": "TODO: bn, en অথবা দুটোই"
+  },
+  "name": "TODO: সাইটে যে নাম দেখাবে",
+  "profession": "TODO: পেশা বা পদবি",
+  "intro": "TODO: ২-৩ লাইনের পরিচয়",
+  "photo": "TODO: ছবির ফাইলের পথ",
+  "skills": [
+    "TODO: দক্ষতা"
+  ],
+  "experience": [
+    {
+      "role": "TODO: পদ",
+      "organization": "TODO: প্রতিষ্ঠান",
+      "start": "TODO: YYYY-MM",
+      "end": "TODO: YYYY-MM অথবা present",
+      "description": "TODO: কী কাজ করেছেন"
+    }
+  ],
+  "education": [
+    {
+      "degree": "TODO: ডিগ্রি",
+      "institution": "TODO: প্রতিষ্ঠান",
+      "start": "TODO: YYYY",
+      "end": "TODO: YYYY"
+    }
+  ],
+  "projects": [
+    {
+      "name": "TODO: প্রজেক্টের নাম",
+      "description": "TODO: প্রজেক্টটি কী করে",
+      "link": "TODO: https://..."
+    }
+  ],
+  "contact": {
+    "email": "TODO: যে ইমেইল সবাই দেখতে পারবে",
+    "links": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/nurmohammad0419"
+      }
+    ]
+  }
+}
