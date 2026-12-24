@@ -1,6 +1,9 @@
 // Fills the page from content/profile.json. Empty values and values that still
 // start with "TODO:" are left out, along with any block that ends up empty.
 
+// Paths are relative to this file, because the published site keeps each version in a folder
+const SCRIPT = document.currentScript.src;
+const local = (path) => new URL(path, SCRIPT).href;
 const PROFILE = "content/profile.json";
 
 const has = (value) =>
@@ -73,7 +76,7 @@ function digitalRecord({ name, url, description, languages = [], links = [] }) {
 function photo(profile) {
   if (!has(profile.photo)) return null;
   const image = element("img");
-  image.src = profile.photo;
+  image.src = local(profile.photo);
   image.alt = has(profile.name) ? `Portrait of ${profile.name}` : "";
   return image;
 }
@@ -119,7 +122,7 @@ function render(profile) {
 const page = document.documentElement.classList;
 if (document.createElement("canvas").getContext("webgl2")) page.add("has-world");
 
-fetch(PROFILE)
+fetch(local(PROFILE))
   .then((response) => {
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     return response.json();
@@ -130,7 +133,7 @@ fetch(PROFILE)
     try {
       const [{ startWorld }] = await Promise.all([
         import("./world/world.js"),
-        document.fonts.load('800 40px "Anek Bangla"'), // The signs are painted with it
+        document.fonts.load('800 40px "Anek Bangla"').catch(() => {}), // The signs are painted with it
       ]);
       startWorld(profile);
     } catch (error) {
