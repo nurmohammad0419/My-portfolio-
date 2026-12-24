@@ -243,18 +243,31 @@
       "type": "website",
       "url": "https://gospotguide.com/",
       "description": "Travel guides, spot by spot: history, photos, opening hours, tickets and how to get there. Live for Saudi Arabia and Türkiye.",
-      "links": []
+      "links": [
+        {
+          "label": "YouTube",
+          "url": "https://www.youtube.com/@gospotguide"
+        },
+        {
+          "label": "Facebook",
+          "url": "https://www.facebook.com/gospotguide"
+        },
+        {
+          "label": "TikTok",
+          "url": "https://www.tiktok.com/@gospotguide"
+        }
+      ]
     },
     {
       "name": "iqamly bot studio",
       "type": "bot",
-      "description": "Bot studio built for iqamly.",
+      "description": "Makes Bangla how-to videos, daily riyal and gold rate videos, and Shorts for expat workers in Saudi Arabia, using iqamly guides and news.",
       "links": []
     },
     {
       "name": "GoSpotGuide bot studio",
       "type": "bot",
-      "description": "Bot studio built for GoSpotGuide.",
+      "description": "Makes English travel videos and Shorts about places in Saudi Arabia, using information from GoSpotGuide.",
       "links": []
     }
   ]
