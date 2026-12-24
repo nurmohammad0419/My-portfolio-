@@ -1,6 +1,7 @@
 // Small building blocks for the 3D world.
 
 import {
+  BoxGeometry,
   BufferAttribute,
   Color,
   CurvePath,
@@ -47,8 +48,8 @@ export const C = {
   black: "#2b3336",
 };
 
-// Every shape is added to one of three bags. A bag becomes a single mesh, so the
-// whole world is drawn in a few calls, which phones need.
+// Every shape is added to one of three bags. A bag becomes a single mesh, so a block
+// is drawn in a few calls, which phones need.
 const emptyBags = () => ({ matte: [], gloss: [], glow: [] });
 let bag = emptyBags();
 let O = V(0, 0, 0);
@@ -85,7 +86,11 @@ export function put(geo, color, mat = "matte") {
 }
 // y is always the underside
 export function box(x, y, z, w, h, d, color, { r = 0.06, ry = 0, rx = 0, rz = 0, mat } = {}) {
-  const g = new RoundedBoxGeometry(w, h, d, r > 0.1 ? 3 : 1, Math.min(r, w / 2.01, h / 2.01, d / 2.01));
+  // Rounded edges cost nine times the triangles, so thin parts go without
+  const g =
+    Math.min(w, h, d) < 0.15
+      ? new BoxGeometry(w, h, d)
+      : new RoundedBoxGeometry(w, h, d, r > 0.1 ? 3 : 1, Math.min(r, w / 2.01, h / 2.01, d / 2.01));
   g.rotateX(rx);
   g.rotateZ(rz);
   g.rotateY(ry);

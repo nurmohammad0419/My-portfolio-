@@ -479,19 +479,14 @@ export const PLOTS = [
   { id: "contact", at: V(-3, -17, 10.6), build: garden, tag: V(-1.6, 4.9, 0) },
 ];
 
-/** Builds every block. Returns the merged shapes and the signs that still need text. */
-export function buildPlots(profile) {
+/** Builds one block. Returns its merged shapes and the signs that still need text. */
+export function buildPlot({ at, build }, profile) {
   signs = [];
-  const written = [];
   const shapes = collect(() => {
-    for (const { at, build } of PLOTS) {
-      placeAt(at);
-      build(profile);
-      written.push(...signs.map((s) => ({ ...s, at: V(...s.at).add(at) })));
-      signs = [];
-    }
+    placeAt(at);
+    build(profile);
   });
-  return { shapes, signs: written };
+  return { shapes, signs: signs.map((sign) => ({ ...sign, at: V(...sign.at).add(at) })) };
 }
 
 /** The path of the one pipe that carries the water from the tower, through every block, to the tap. */

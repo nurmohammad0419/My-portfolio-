@@ -41,8 +41,9 @@ jobs:
           cp -r _site "$RUNNER_TEMP/$version"
           mv "$RUNNER_TEMP/$version" "_site/$version"
           rm "_site/$version/index.html"
-          sed -i -E "s#(href|src)=\"(styles\.css|site\.js|fonts/)#\1=\"$version/\2#" _site/index.html
-          test "$(grep -c "\"$version/" _site/index.html)" -eq 3
+          files="styles\.css|site\.js|fonts/|stills/|world/|vendor/"
+          sed -i -E "s#(href|src|srcset)=\"($files)#\1=\"$version/\2#" _site/index.html
+          grep -q "src=\"$version/site.js\"" _site/index.html
           echo "ready=true" >> "$GITHUB_OUTPUT"
 
       - uses: actions/upload-pages-artifact@v5
