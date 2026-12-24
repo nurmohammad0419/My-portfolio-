@@ -1,12 +1,14 @@
-// content/profile.json থেকে আসল তথ্য এনে পেজের নমুনা লেখার জায়গায় বসায়।
-// "TODO:" দিয়ে শুরু বা খালি মান বাদ যায়, তাই সেখানে নমুনা থেকে যায়।
+// Fills the page from content/profile.json. Empty values and values that still
+// start with "TODO:" are left out, along with any block that ends up empty.
 
 const has = (value) =>
   typeof value === "string" && value.trim() !== "" && !value.trim().startsWith("TODO:");
 
 const isWebLink = (value) => has(value) && /^https?:\/\//i.test(value.trim());
 
-function element(tag, content, className) {
+const joined = (values, separator) => values.filter(has).join(separator);
+
+function element(tag, content = [], className = "") {
   const node = document.createElement(tag);
   if (className) node.className = className;
   node.append(...[content].flat().filter(Boolean));
@@ -19,73 +21,98 @@ function link(text, href) {
   return node;
 }
 
-function setField(name, content) {
-  document.querySelector(`[data-field="${name}"]`).replaceChildren(content);
-}
+const listItems = (values = []) => values.filter(has).map((value) => element("li", value));
 
-function setList(name, items) {
-  if (items.length) document.querySelector(`[data-list="${name}"]`).replaceChildren(...items);
+const webLinks = (links) => links
+  .filter(({ label, url }) => has(label) && isWebLink(url))
+  .map(({ label, url }) => element("li", link(label, url)));
+
+function fill(name, content) {
+  const target = document.querySelector(`[data-field="${name}"]`);
+  const nodes = [content].flat().filter(Boolean);
+  target.replaceChildren(...nodes);
+  const block = target.closest(".facts > div") ?? target;
+  block.hidden = nodes.length === 0;
 }
 
 function formatDate(value) {
   if (!has(value)) return "";
-  if (value.trim().toLowerCase() === "present") return "বর্তমান";
+  if (value.trim().toLowerCase() === "present") return "Present";
   const match = value.trim().match(/^(\d{4})(?:-(0[1-9]|1[0-2]))?$/);
   if (!match) return value;
   const [, year, month] = match;
-  const options = { year: "numeric", timeZone: "UTC", ...(month && { month: "long" }) };
-  return new Intl.DateTimeFormat("bn-BD", options).format(Date.UTC(year, (month ?? 1) - 1));
+  const options = { year: "numeric", timeZone: "UTC", ...(month && { month: "short" }) };
+  return new Intl.DateTimeFormat("en-US", options).format(Date.UTC(year, (month ?? 1) - 1));
 }
 
-function historyItem(title, place, item) {
-  const when = [item.start, item.end].map(formatDate).filter(Boolean).join(" – ");
+function record(title, item) {
+  const where = joined([item.organization, item.location], ", ");
+  const highlights = listItems(item.highlights);
   return element("article", [
-    element("p", when, "when"),
+    element("p", joined([item.start, item.end].map(formatDate), " – "), "when"),
     element("div", [
-      element("h3", title),
-      has(place) && element("p", place, "where"),
+      element("h3", isWebLink(item.link) ? link(title, item.link) : title),
+      where && element("p", where, "where"),
       has(item.description) && element("p", item.description),
+      highlights.length > 0 && element("ul", highlights),
     ]),
   ]);
 }
 
+function digitalRecord({ name, type, url, description, languages = [], links = [] }) {
+  const languageNames = joined(languages, ", ");
+  const channels = webLinks(links);
+  return element("article", [
+    element("p", has(type) ? type[0].toUpperCase() + type.slice(1) : "", "when"),
+    element("div", [
+      element("h3", isWebLink(url) ? link(name, url) : name),
+      languageNames && element("p", `In ${languageNames}`, "where"),
+      has(description) && element("p", description),
+      channels.length > 0 && element("ul", channels, "channels"),
+    ]),
+  ]);
+}
+
+function photo(profile) {
+  if (!has(profile.photo)) return null;
+  const image = element("img");
+  image.src = profile.photo;
+  image.alt = has(profile.name) ? `Portrait of ${profile.name}` : "Portrait";
+  return image;
+}
+
 function render(profile) {
   if (has(profile.name)) {
-    setField("name", profile.name);
-    document.title = `${profile.name} | পোর্টফোলিও`;
-    document.querySelector('meta[name="description"]').content =
-      `${profile.name}: পরিচয়, দক্ষতা, প্রজেক্ট, অভিজ্ঞতা ও যোগাযোগ।`;
+    fill("name", profile.name);
+    document.title = joined([profile.name, profile.profession], " | ");
   }
-  if (has(profile.profession)) setField("profession", profile.profession);
-  if (has(profile.intro)) setField("intro", profile.intro);
-  if (has(profile.photo)) {
-    const photo = element("img");
-    photo.src = profile.photo;
-    photo.alt = has(profile.name) ? `${profile.name}-এর ছবি` : "প্রোফাইল ছবি";
-    setField("photo", photo);
-  }
+  fill("profession", joined([profile.profession, profile.tagline], ", "));
+  fill("place", joined([profile.location], ""));
+  fill("intro", joined([profile.intro], ""));
+  fill("photo", photo(profile));
 
-  setList("skills", (profile.skills ?? []).filter(has).map((skill) => element("li", skill)));
+  fill("projects", (profile.projects ?? []).filter(({ name }) => has(name))
+    .map((item) => record(item.name, item)));
+  fill("experience", (profile.experience ?? []).filter(({ role }) => has(role))
+    .map((item) => record(item.role, item)));
 
-  setList("projects", (profile.projects ?? []).filter((item) => has(item.name)).map((item) =>
-    element("article", [
-      element("h3", isWebLink(item.link) ? link(item.name, item.link) : item.name),
-      has(item.description) && element("p", item.description),
-    ])));
+  const digital = (profile.digitalProjects ?? []).filter(({ name }) => has(name));
+  fill("digitalProjects", digital.map(digitalRecord));
+  document.getElementById("online").hidden = digital.length === 0;
+  document.querySelector('nav a[href="#online"]').hidden = digital.length === 0;
 
-  setList("experience", (profile.experience ?? []).filter((item) => has(item.role))
-    .map((item) => historyItem(item.role, item.organization, item)));
-
-  setList("education", (profile.education ?? []).filter((item) => has(item.degree))
-    .map((item) => historyItem(item.degree, item.institution, item)));
+  fill("skills", listItems(profile.skills));
+  fill("technicalSkills", listItems(profile.technicalSkills));
+  fill("languages", listItems(profile.languages));
+  fill("licenses", listItems(profile.licenses));
+  fill("education", (profile.education ?? []).filter(({ degree }) => has(degree))
+    .map(({ degree, institution, year }) => element("li", joined([degree, institution, year], ", "))));
 
   const { email, links = [] } = profile.contact ?? {};
-  if (has(email)) setField("email", link(email, `mailto:${email.trim()}`));
-  setList("links", links.filter((item) => has(item.label) && isWebLink(item.url))
-    .map((item) => element("li", link(item.label, item.url))));
-
-  // সব নমুনা সরে গেলে খসড়ার নোটও সরে যায়
-  if (!document.querySelector("main .todo")) document.getElementById("draft-note").remove();
+  fill("contact", [
+    has(email) && element("li", link(email, `mailto:${email.trim()}`)),
+    ...webLinks(links),
+  ]);
 }
 
 fetch("content/profile.json")
@@ -94,4 +121,8 @@ fetch("content/profile.json")
     return response.json();
   })
   .then(render)
-  .catch((error) => console.warn("content/profile.json পড়া যায়নি, নমুনা লেখা দেখানো হচ্ছে।", error));
+  .catch((error) => {
+    console.error("Could not load content/profile.json", error);
+    for (const section of document.querySelectorAll("main > section")) section.hidden = true;
+    document.getElementById("notice").hidden = false;
+  });

@@ -1,17 +1,9 @@
-/* Anek Bangla, SIL Open Font License (fonts/OFL.txt) */
-@font-face {
-  font-family: "Anek Bangla";
-  src: url("fonts/anek-bangla-bengali-wght-normal.woff2") format("woff2");
-  font-weight: 100 800;
-  font-display: swap;
-  unicode-range: U+0951-0952, U+0964-0965, U+0980-09FE, U+200C-200D, U+20B9, U+25CC;
-}
+/* Anek Bangla (Latin letters), SIL Open Font License: fonts/OFL.txt */
 @font-face {
   font-family: "Anek Bangla";
   src: url("fonts/anek-bangla-latin-wght-normal.woff2") format("woff2");
   font-weight: 100 800;
   font-display: swap;
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-200B, U+200E-206F, U+20AC, U+2122;
 }
 
 :root {
@@ -20,117 +12,143 @@
   --paper: #f6f8fa;
   --line: #ccd2dc;
   --red: #c8321c;
-  --mark: #ffe08a;
   --gutter: clamp(1.25rem, 6vw, 6rem);
+  --pipe: clamp(6px, .8vw, 10px);
+  --branch: clamp(2.25rem, 7vw, 6rem);
 }
 
-* { box-sizing: border-box; margin: 0; }
+*, ::before, ::after { box-sizing: border-box; margin: 0; }
 
-html { scroll-behavior: smooth; scroll-padding-top: 1.5rem; }
+html { scroll-behavior: smooth; }
 
 body {
   background: var(--paper);
   color: var(--ink);
-  font: 400 1.125rem/1.7 "Anek Bangla", "Noto Sans Bengali", sans-serif;
+  font: 400 1.125rem/1.6 "Anek Bangla", system-ui, sans-serif;
   overflow-wrap: break-word;
 }
 
-a { color: inherit; text-underline-offset: .25em; }
+a { color: inherit; text-underline-offset: .2em; }
 a:hover { color: var(--red); }
 :focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
 
 .skip { position: absolute; left: -999px; }
 .skip:focus { left: 1rem; top: 1rem; z-index: 1; padding: .5rem 1rem; background: #fff; }
 
-.todo {
-  padding: 0 .2em;
-  background: linear-gradient(transparent 12%, var(--mark) 12% 92%, transparent 92%);
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
-}
+nav { display: flex; flex-wrap: wrap; gap: 0 1.5rem; padding: 1rem var(--gutter); }
+nav a { padding: .5rem 0; text-decoration: none; font-weight: 500; }
 
-.top {
+h1, h2, h3 { line-height: 1.15; text-wrap: balance; }
+h1 { font-size: clamp(3.25rem, 11vw, 8.5rem); font-weight: 800; line-height: .95; letter-spacing: -.02em; }
+h2 { font-size: clamp(2rem, 5vw, 3.25rem); font-weight: 700; line-height: 1; }
+h3 { font-size: 1.375rem; font-weight: 700; }
+ul { list-style: none; padding: 0; }
+
+.intro {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: .25rem 2rem;
-  padding: 1rem var(--gutter);
+  gap: 2.5rem clamp(2rem, 6vw, 6rem);
+  padding: clamp(1.5rem, 5vw, 4rem) var(--gutter) clamp(3rem, 7vw, 5.5rem);
 }
-.top nav { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
-.top nav a { padding: .5rem 0; text-decoration: none; font-weight: 500; }
-.draft { padding: .5rem 0; color: var(--soft); }
-.draft .todo { color: var(--ink); }
-
-section { padding: clamp(2.5rem, 7vw, 5.5rem) var(--gutter) 0; }
-
-h1, h2, h3 { line-height: 1.3; font-weight: 700; text-wrap: balance; }
-h1 { font-size: clamp(3rem, 11.5vw, 9rem); font-weight: 800; line-height: 1.2; }
-h2 { font-size: clamp(2rem, 5vw, 3.25rem); color: var(--red); margin-bottom: 1.75rem; }
-h3 { font-size: 1.375rem; }
-h1, h2 { margin-right: calc(-1 * var(--gutter)); padding: 0 var(--gutter) .12em 0; overflow: hidden; }
-
-/* শিরোনামের মাত্রা ডান দিকে পর্দার শেষ পর্যন্ত টানা।
-   em মানগুলো Anek Bangla-র মাত্রার উচ্চতা থেকে নেওয়া। */
-.matra::after {
-  content: "";
-  display: inline-block;
-  width: 100vw;
-  height: .115em;
-  margin-right: -100vw;
-  vertical-align: .525em;
-  background: currentColor;
-}
-.matra .todo { padding: 0; }
-
-.intro { padding-top: clamp(1.5rem, 5vw, 4rem); }
-.intro-body {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(12rem, 26vw, 21rem);
-  gap: 2rem clamp(2rem, 6vw, 6rem);
-  margin-top: 1.5rem;
-}
-.profession { font-size: clamp(1.375rem, 3vw, 2rem); font-weight: 600; line-height: 1.5; }
-.about { max-width: 34em; margin: 1rem 0 2rem; font-size: 1.25rem; }
+.intro > div:first-child { flex: 1 1 24rem; min-width: 0; }
+.intro:has(.photo:not([hidden])) h1 { font-size: clamp(3.25rem, 8vw, 8.5rem); }
+.photo { flex: 0 1 20rem; align-self: flex-start; aspect-ratio: 1; }
+.photo img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.profession { margin-top: 1.25rem; font-size: clamp(1.5rem, 3vw, 2.125rem); font-weight: 600; line-height: 1.3; }
+.place { color: var(--soft); font-size: 1.25rem; }
+.about { max-width: 38em; margin: 1.5rem 0 2rem; }
 .button {
   display: inline-block;
-  padding: .7rem 1.5rem .55rem;
+  padding: .75rem 1.5rem .65rem;
   background: var(--ink);
   color: #fff;
   font-weight: 600;
   text-decoration: none;
 }
 .button:hover { background: var(--red); color: #fff; }
-.photo {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 4 / 5;
-  overflow: hidden;
-  background: #e4e9ef;
+
+.notice { padding: 0 var(--gutter) 3rem; font-weight: 600; }
+
+/* The pipe: it enters from the right, runs down past every section with a
+   valve on each branch, and ends in an elbow at the last heading. */
+section {
+  position: relative;
+  margin-left: var(--gutter);
+  padding: 0 var(--gutter) clamp(3.5rem, 8vw, 6rem) var(--branch);
 }
-.photo img { width: 100%; height: 100%; object-fit: cover; }
+section::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  border: 0 solid var(--red);
+  border-left-width: var(--pipe);
+}
+#projects { padding-top: clamp(3.5rem, 8vw, 6rem); }
+#projects::before { right: 0; border-top-width: var(--pipe); border-top-left-radius: 1.75rem; pointer-events: none; }
 
-ul { list-style: none; padding: 0; }
-.skills { display: flex; flex-wrap: wrap; gap: .5rem 2.5rem; font-size: clamp(1.25rem, 2.5vw, 1.625rem); font-weight: 500; }
+h2 { position: relative; margin-bottom: 1.5rem; }
+h2::before, h2::after {
+  content: "";
+  position: absolute;
+  top: .42em;
+  right: 100%;
+  background: var(--red);
+  transform: translateY(-50%);
+}
+h2::before { width: calc(var(--branch) - .3em); height: var(--pipe); margin-right: .3em; }
+h2::after {
+  width: calc(var(--pipe) * 3.4);
+  height: calc(var(--pipe) * 2.6);
+  margin-right: calc((var(--branch) - var(--pipe) * 3.4) / 2);
+  clip-path: polygon(0 0, 50% 35%, 100% 0, 100% 100%, 50% 65%, 0 100%);
+}
 
-.projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 2.5rem clamp(2rem, 6vw, 6rem); }
-.projects p { margin-top: .5rem; max-width: 36em; }
+#contact::before {
+  bottom: auto;
+  width: calc(var(--branch) - .6rem);
+  height: calc(clamp(2rem, 5vw, 3.25rem) * .42 + var(--pipe) / 2);
+  border-bottom-width: var(--pipe);
+  border-bottom-left-radius: clamp(1rem, 2vw, 1.6rem);
+}
+#contact h2::before, #contact h2::after { content: none; }
 
-.history article { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: .25rem 2rem; padding: 1.25rem 0; border-top: 1px solid var(--line); }
-.history p { max-width: 36em; }
-.history div p { margin-top: .35rem; }
+.records article {
+  display: grid;
+  grid-template-columns: 11.5rem minmax(0, 1fr);
+  gap: .25rem 2rem;
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--line);
+}
+.records p { max-width: 38em; }
 .when, .where { color: var(--soft); }
-.when .todo, .where .todo { color: var(--ink); }
-.sub { margin: 2.5rem 0 1rem; }
+.where { margin-top: .15rem; }
+.records h3 + p:not(.where), .records .where + p, .records ul { margin-top: .5rem; }
+.records ul { max-width: 38em; padding-left: 1.1em; list-style: disc; }
+.records .channels { display: flex; flex-wrap: wrap; gap: 0 1.25rem; padding: 0; list-style: none; }
+.records .channels a { display: inline-block; padding: .3rem 0; }
+.records ul:not(.channels) li + li { margin-top: .25rem; }
+.records li::marker { color: var(--red); }
 
-#contact { padding-bottom: clamp(3rem, 8vw, 6rem); }
-.email { font-size: clamp(1.375rem, 4vw, 2.25rem); font-weight: 600; }
-.links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-top: .75rem; }
-.links a { display: inline-block; padding: .5rem 0; font-weight: 500; }
+.skills { columns: 19rem 3; column-gap: 2.5rem; font-size: 1.25rem; font-weight: 500; }
+.skills li { break-inside: avoid; padding: .3rem 0; }
 
-@media (max-width: 44rem) {
-  .intro-body { grid-template-columns: minmax(0, 1fr); }
-  .photo { width: min(100%, 16rem); }
-  .history article { grid-template-columns: minmax(0, 1fr); }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 2rem 2.5rem; margin-top: 3rem; }
+.facts h3 { margin-bottom: .5rem; }
+.facts li { padding: .2rem 0; }
+
+.contact { display: flex; flex-wrap: wrap; gap: .25rem 2rem; font-size: clamp(1.25rem, 3vw, 1.75rem); font-weight: 600; }
+.contact li { min-width: 0; overflow-wrap: anywhere; }
+.contact a { display: inline-block; padding: .4rem 0; }
+
+[hidden] { display: none; }
+
+@media (max-width: 50rem) {
+  .records article { grid-template-columns: minmax(0, 1fr); }
+  nav { gap: 0 .9rem; font-size: 1rem; }
+  .intro { flex-direction: column; }
+  .intro > div:first-child { flex: none; }
+  .photo { order: -1; flex: none; width: 9rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
