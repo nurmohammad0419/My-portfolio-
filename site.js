@@ -17,6 +17,9 @@ const BANGLA_LABELS = {
   skills: "দক্ষতা",
   contact: "যোগাযোগ",
   getInTouch: "যোগাযোগ করুন",
+  previous: "আগেরটি",
+  pause: "থামান",
+  next: "পরেরটি",
   education: "শিক্ষা",
   software: "সফটওয়্যার",
   languages: "ভাষা",
@@ -176,8 +179,9 @@ fetch(LANGUAGES[language].file)
   })
   .then((profile) => {
     render(profile);
-    // The page is complete without the 3D pipework, so a failure here is harmless
-    import("./scene.js").catch((error) => console.warn("No 3D scene", error));
+    // The page is complete without these two, so a failure here is harmless
+    import("./motion.js").catch((error) => console.warn("No 3D cards", error));
+    import("./scene.js").catch((error) => console.warn("No 3D background", error));
   })
   .catch((error) => {
     console.error(`Could not load ${LANGUAGES[language].file}`, error);

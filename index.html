@@ -31,39 +31,44 @@
 
   <main id="main">
     <header class="intro">
-      <div>
-        <h1 data-field="name">Nur Mohammad</h1>
-        <p class="profession" data-field="profession"></p>
-        <p class="place" data-field="place"></p>
-        <p class="about" data-field="intro"></p>
-        <a class="button" href="#contact" data-label="getInTouch">Get in touch</a>
+      <div class="stage">
+        <div class="id-card">
+          <div class="photo" data-field="photo" hidden></div>
+          <h1 data-field="name">Nur Mohammad</h1>
+          <p class="profession" data-field="profession"></p>
+          <p class="place" data-field="place"></p>
+          <a class="button" href="#contact" data-label="getInTouch">Get in touch</a>
+        </div>
       </div>
-      <div class="photo" data-field="photo" hidden></div>
+      <p class="about" data-field="intro"></p>
     </header>
 
     <p class="notice" id="notice" role="status" data-label="loadError" hidden>The details could not be loaded. Please refresh the page.</p>
     <noscript><p class="notice">This page needs JavaScript to show the details.</p></noscript>
 
     <section id="projects">
-      <div class="band" data-fitting="valve" aria-hidden="true"></div>
       <h2 data-label="projects">Projects</h2>
-      <div class="records" data-field="projects"></div>
+      <div class="stage">
+        <div class="records carousel" data-field="projects"></div>
+      </div>
+      <div class="controls" hidden>
+        <button type="button" data-turn="-1"><span data-label="previous">Previous</span></button>
+        <button type="button" data-pause aria-pressed="false"><span data-label="pause">Pause</span></button>
+        <button type="button" data-turn="1"><span data-label="next">Next</span></button>
+      </div>
     </section>
 
     <section id="experience">
-      <div class="band" data-fitting="gauge" aria-hidden="true"></div>
       <h2 data-label="experience">Experience</h2>
       <div class="records" data-field="experience"></div>
     </section>
 
     <section id="online">
-      <div class="band" data-fitting="pump" aria-hidden="true"></div>
       <h2 data-label="websitesAndBots">Websites &amp; bots</h2>
-      <div class="records" data-field="digitalProjects"></div>
+      <div class="records floating" data-field="digitalProjects"></div>
     </section>
 
     <section id="skills">
-      <div class="band" data-fitting="sprinkler" aria-hidden="true"></div>
       <h2 data-label="skills">Skills</h2>
       <ul class="skills" data-field="skills"></ul>
       <div class="facts">
@@ -87,7 +92,6 @@
     </section>
 
     <section id="contact">
-      <div class="band" data-fitting="tap" aria-hidden="true"></div>
       <h2 data-label="contact">Contact</h2>
       <ul class="contact" data-field="contact"></ul>
     </section>

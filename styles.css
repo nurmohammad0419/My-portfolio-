@@ -13,166 +13,235 @@
   unicode-range: U+0951-0952, U+0964-0965, U+0980-09FE, U+200C-200D, U+20B9, U+25CC;
 }
 
+*, ::before, ::after { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+
 :root {
-  --ink: #1a1d35;
-  --soft: #53576e;
-  --paper: #f6f8fa;
-  --line: #ccd2dc;
-  --red: #c8321c;
+  --ink: #10312e;
+  --soft: #47635f;
+  --paper: #eaf1f0;
+  --green: #00796b;
+  --yellow: #ffd25e;
   --gutter: clamp(1.25rem, 6vw, 6rem);
-  --pipe: 30px;
-  --riser: calc(var(--gutter) + 15px);
-  --text: calc(var(--gutter) + 6rem);
-  --band: 15rem;
+  --shadow: 0 1.75rem 2.25rem -1.25rem rgb(16 49 46 / .35);
 }
 
-*, ::before, ::after { box-sizing: border-box; margin: 0; }
-
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; background: var(--paper); }
 
 body {
-  position: relative;
-  background: var(--paper);
   color: var(--ink);
   font: 400 1.125rem/1.6 "Anek Bangla", system-ui, sans-serif;
   overflow-wrap: break-word;
 }
 
 a { color: inherit; text-underline-offset: .2em; }
-a:hover { color: var(--red); }
-:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 
 .skip { position: absolute; left: -999px; }
-.skip:focus { left: 1rem; top: 1rem; z-index: 1; padding: .5rem 1rem; background: #fff; }
+.skip:focus { left: 1rem; top: 1rem; z-index: 2; padding: .5rem 1rem; background: #fff; }
+
+/* The drops of scene.js, behind everything */
+.scene { position: fixed; top: 0; left: 0; z-index: -1; width: 100%; height: 100vh; height: 100lvh; pointer-events: none; }
 
 .top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 2rem; padding: 1rem var(--gutter); }
 nav, .languages { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
-.languages a { padding: .5rem 0; font-weight: 500; }
-.languages a[aria-current] { color: var(--red); text-decoration: none; }
-nav a { padding: .5rem 0; text-decoration: none; font-weight: 500; }
+nav a, .languages a { padding: .5rem 0; font-weight: 500; }
+nav a:not(:hover), .languages a[aria-current] { text-decoration: none; }
+.languages a[aria-current] { color: var(--green); font-weight: 700; }
 
-h1, h2, h3 { line-height: 1.15; text-wrap: balance; }
-h1 { font-size: clamp(3.25rem, 11vw, 8.5rem); font-weight: 800; line-height: .95; letter-spacing: -.02em; }
-h2 { font-size: clamp(2rem, 5vw, 3.25rem); font-weight: 700; line-height: 1; }
+h1, h2, h3 { line-height: 1.2; text-wrap: balance; }
+h1 { font-size: 2.6rem; font-weight: 800; letter-spacing: -.01em; }
+h2 { font-size: clamp(2.25rem, 5vw, 3.5rem); font-weight: 800; text-align: center; margin-bottom: 1.75rem; }
 h3 { font-size: 1.375rem; font-weight: 700; }
 ul { list-style: none; padding: 0; }
+:lang(bn) :is(h1, h2, h3) { line-height: 1.35; letter-spacing: 0; }
 
-/* Bangla needs room for the vowel signs, and its headline must stay joined */
-:lang(bn) h1 { line-height: 1.15; letter-spacing: 0; }
-:lang(bn) h3 { line-height: 1.35; }
+main { overflow-x: clip; }
+section { padding: clamp(2.5rem, 6vw, 5rem) var(--gutter); }
+.stage { perspective: 1000px; }
+.notice { padding: 0 var(--gutter) 3rem; font-weight: 600; text-align: center; }
+
+/* Opening card ------------------------------------------------------------- */
 
 .intro {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 2.5rem clamp(2rem, 6vw, 6rem);
-  padding: clamp(1.5rem, 5vw, 4rem) var(--gutter) clamp(1.5rem, 3vw, 3rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 3rem clamp(2rem, 7vw, 7rem);
+  max-width: 78rem;
+  min-height: min(46rem, 85svh);
+  margin: 0 auto;
+  padding: 2rem var(--gutter) 3rem;
 }
-.intro > div:first-child { flex: 1 1 24rem; min-width: 0; }
-.intro:has(.photo:not([hidden])) h1 { font-size: clamp(3.25rem, 8vw, 8.5rem); }
-.photo { flex: 0 1 19rem; margin: 3.5rem 3.5rem 0; align-self: flex-start; aspect-ratio: 1; }
-.photo img { display: block; width: 100%; height: 100%; object-fit: contain; }
-.profession { margin-top: 1.25rem; font-size: clamp(1.5rem, 3vw, 2.125rem); font-weight: 600; line-height: 1.3; }
-.place { color: var(--soft); font-size: 1.25rem; }
-.about { max-width: 38em; margin: 1.5rem 0 2rem; }
+.intro .stage { order: 1; padding: 5rem 1.5rem 2rem; }
+.about { max-width: 34em; font-size: clamp(1.125rem, 1.5vw, 1.3rem); }
+
+.id-card {
+  width: min(24rem, 100%);
+  margin: 0 auto;
+  padding: 1.75rem 1.5rem;
+  border-radius: 1.6rem;
+  background: #fff;
+  box-shadow: 0 2.75rem 3.5rem -1.5rem rgb(16 49 46 / .38);
+  text-align: center;
+  transform-style: preserve-3d;
+}
+.id-card > * { transform: translateZ(var(--lift, 30px)); }
+.id-card .photo {
+  --lift: 80px;
+  width: 12rem;
+  margin: -5.5rem auto 1rem;
+  border-radius: 50%;
+  box-shadow: 0 1.75rem 2rem -1rem rgb(16 49 46 / .5);
+}
+.photo img { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; }
+.id-card h1 { --lift: 55px; }
+.profession { font-size: 1.25rem; font-weight: 600; line-height: 1.4; margin-top: .25rem; }
+.place { color: var(--soft); }
 .button {
-  display: inline-block;
-  padding: .75rem 1.5rem .65rem;
-  background: var(--ink);
+  --lift: 65px;
+  display: block;
+  margin-top: 1.25rem;
+  padding: .8rem 1rem .7rem;
+  border-radius: .8rem;
+  background: var(--green);
   color: #fff;
   font-weight: 600;
   text-decoration: none;
+  box-shadow: 0 1rem 1.25rem -.7rem rgb(0 121 107 / .6);
 }
-.button:hover { background: var(--red); color: #fff; }
+.button:hover { background: var(--ink); }
 
-.notice { padding: 0 var(--gutter) 3rem; font-weight: 600; }
+/* Cards -------------------------------------------------------------------- */
 
-/* The pipe: it enters from the right, runs down past every section with a
-   branch above each heading, and ends at the last one. scene.js draws it in 3D
-   along these same lines; the flat version below shows until that is ready. */
-section {
-  position: relative;
-  padding: 0 var(--gutter) clamp(2.5rem, 6vw, 4.5rem) var(--text);
+.records article, .facts > div {
+  padding: 1.5rem;
+  border-radius: 1.4rem;
+  background: #fff;
+  box-shadow: var(--shadow);
 }
-.band { height: var(--band); margin-left: calc(-1 * var(--text)); margin-right: calc(-1 * var(--gutter)); }
-.band::before, section::before {
-  content: "";
-  position: absolute;
-  left: calc(var(--riser) - var(--pipe) / 2);
-  background: var(--red);
+.when { font-weight: 600; color: var(--soft); }
+.where { color: var(--soft); margin-top: .15rem; }
+.records .where + p, .records h3 + p:not(.where), .records ul { margin-top: .6rem; }
+.records ul:not(.channels) { padding-left: 1.1em; list-style: disc; }
+.records ul:not(.channels) li + li { margin-top: .3rem; }
+.records li::marker { color: var(--green); }
+.channels { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+.channels a { display: inline-block; padding: .3rem 0; font-weight: 500; }
+
+#experience .records { display: grid; gap: 1.5rem; max-width: 60rem; margin: 0 auto; perspective: 1200px; }
+#experience article { display: grid; grid-template-columns: 11.5rem minmax(0, 1fr); gap: .25rem 2rem; }
+
+.floating { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; max-width: 60rem; margin: 0 auto; perspective: 1200px; }
+
+/* Three card colours in turn */
+:is(.carousel, .floating) article:nth-child(3n + 1) { background: var(--green); color: #fff; }
+:is(.carousel, .floating) article:nth-child(3n + 2) { background: var(--yellow); }
+:is(.carousel, .floating) article:not(:nth-child(3n)) :is(.when, .where) { color: inherit; }
+
+/* Projects: a row to swipe through, until motion.js bends it into a ring */
+.carousel {
+  display: flex;
+  gap: 1.25rem;
+  margin: 0 calc(-1 * var(--gutter));
+  padding: 1rem var(--gutter) 3rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
 }
-.band::before { top: calc((var(--band) - var(--pipe)) / 2); right: 0; height: var(--pipe); }
-section::before { top: 0; bottom: 0; width: var(--pipe); }
-#projects::before { top: calc((var(--band) - var(--pipe)) / 2); }
-#contact::before { bottom: auto; height: calc(var(--band) / 2); }
-.has-3d .band::before, .has-3d section::before { content: none; }
+.carousel article { flex: none; width: min(18rem, 78vw); scroll-snap-align: center; }
+.carousel h3 { margin-top: .4rem; }
 
-.scene { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
-.scene canvas { display: block; will-change: transform; }
-/* Measures the screen without the browser bars that come and go on phones */
-.scene-probe { position: absolute; top: 0; left: var(--riser); width: 0; height: 100vh; height: 100lvh; visibility: hidden; pointer-events: none; }
-
-main { overflow-x: clip; }
-h2 { margin-bottom: 1.5rem; }
-
-.records article {
+.ring { perspective: 1300px; }
+.ring .carousel {
   display: grid;
-  grid-template-columns: 11.5rem minmax(0, 1fr);
-  gap: .25rem 2rem;
-  padding: 1.25rem 0;
-  border-top: 1px solid var(--line);
+  justify-content: center;
+  margin: 0;
+  padding: 1rem 0 3rem;
+  overflow: visible;
+  transform-style: preserve-3d;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
 }
-.records p { max-width: 38em; }
-.when, .where { color: var(--soft); }
-.where { margin-top: .15rem; }
-.records h3 + p:not(.where), .records .where + p, .records ul { margin-top: .5rem; }
-.records ul { max-width: 38em; padding-left: 1.1em; list-style: disc; }
-.records .channels { display: flex; flex-wrap: wrap; gap: 0 1.25rem; padding: 0; list-style: none; }
-.records .channels a { display: inline-block; padding: .3rem 0; }
-.records ul:not(.channels) li + li { margin-top: .25rem; }
-.records li::marker { color: var(--red); }
+.ring .carousel:active { cursor: grabbing; }
+.ring article { grid-area: 1 / 1; min-height: 21rem; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 
-.skills { columns: 19rem 3; column-gap: 2.5rem; font-size: 1.25rem; font-weight: 500; }
-.skills li { break-inside: avoid; padding: .3rem 0; }
+.controls { display: flex; justify-content: center; gap: .75rem; }
+.controls button {
+  min-height: 2.75rem;
+  padding: .5rem 1.1rem .4rem;
+  border: 0;
+  border-radius: .8rem;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  box-shadow: 0 .75rem 1rem -.6rem rgb(16 49 46 / .35);
+  cursor: pointer;
+}
+.controls button:hover, .controls button[aria-pressed="true"] { background: var(--ink); color: #fff; }
 
-.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 2rem 2.5rem; margin-top: 3rem; }
-.facts h3 { margin-bottom: .5rem; }
+/* Skills: plain tags, until motion.js spreads them over a globe */
+.skills { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; max-width: 56rem; margin: 0 auto; }
+.skills li {
+  padding: .5rem 1rem .4rem;
+  border-radius: .8rem;
+  background: #fff;
+  font-weight: 600;
+  box-shadow: 0 .75rem 1rem -.6rem rgb(16 49 46 / .35);
+}
+.skills.globe { display: block; position: relative; height: 31rem; max-width: none; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+.globe li { position: absolute; left: 50%; top: 50%; width: max-content; max-width: 11.5rem; line-height: 1.35; text-align: center; will-change: transform; }
+
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1.5rem; max-width: 72rem; margin: 3rem auto 0; }
+.facts h3 { margin-bottom: .5rem; color: var(--green); }
 .facts li { padding: .2rem 0; }
 
-.contact { display: flex; flex-wrap: wrap; gap: .25rem 2rem; font-size: clamp(1.25rem, 3vw, 1.75rem); font-weight: 600; }
+#contact { padding-bottom: clamp(4rem, 9vw, 8rem); }
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .25rem 2rem;
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 2.25rem 1.5rem;
+  border-radius: 1.6rem;
+  background: var(--green);
+  color: #fff;
+  font-size: clamp(1.25rem, 3vw, 1.75rem);
+  font-weight: 600;
+  box-shadow: 0 2.5rem 3rem -1.5rem rgb(0 121 107 / .55);
+}
 .contact li { min-width: 0; overflow-wrap: anywhere; }
 .contact a { display: inline-block; padding: .4rem 0; }
+.contact :focus-visible, .button:focus-visible { outline-color: var(--yellow); }
 
-[hidden] { display: none; }
-
-@media (max-width: 49.99rem) {
-  :root {
-    --pipe: 20px;
-    --riser: 1.25rem;
-    --text: 3.25rem;
-    --band: 10.5rem;
-  }
-  .records article { grid-template-columns: minmax(0, 1fr); }
-  nav { gap: 0 .9rem; font-size: 1rem; }
-  .languages { font-size: 1rem; }
-  .intro { flex-direction: column; }
-  .intro > div:first-child { flex: none; }
-  .photo { order: -1; flex: none; width: 10.5rem; margin: 2rem 0 1.75rem 2rem; }
+@media (max-width: 56rem) {
+  nav { gap: 0 .9rem; }
+  nav, .languages { font-size: 1rem; }
+  .intro { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-top: 0; gap: 2rem; }
+  .intro .stage { order: 0; padding: 5.5rem 0 1.5rem; }
+  .about { margin: 0 auto; }
+  .id-card { width: min(20.5rem, 100%); }
+  .globe li { max-width: 9.5rem; padding: .4rem .7rem .3rem; font-size: 1rem; }
+  .floating, #experience article { grid-template-columns: minmax(0, 1fr); }
 }
 
-/* Entries tip up into place as they scroll in, where the browser can do it */
+/* Cards swing up from their top edge as they scroll in, where the browser can do it */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    .records article, .facts > div {
+    #experience article, .facts > div {
       animation: tip-up linear both;
       animation-timeline: view();
-      animation-range: entry 0% entry 70%;
-      transform-origin: 50% 100%;
+      animation-range: entry 0% cover 25%;
+      transform-origin: 50% 0;
     }
   }
 }
 @keyframes tip-up {
-  from { transform: perspective(60rem) rotateX(-38deg) translateY(2rem); opacity: .2; }
+  from { transform: perspective(60rem) translateY(4rem) rotateX(-32deg) scale(.94); opacity: .3; }
 }
 
 @media (prefers-reduced-motion: reduce) {
