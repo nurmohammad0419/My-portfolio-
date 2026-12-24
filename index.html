@@ -6,24 +6,48 @@
   <title>Nur Mohammad | Plumbing Supervisor</title>
   <meta name="description" content="Nur Mohammad, Plumbing Supervisor in Saudi Arabia. MEP and plumbing projects, experience, skills and contact.">
   <link rel="icon" href="data:,">
-  <link rel="preload" href="fonts/anek-bangla-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <script src="site.js" defer></script>
-  <link rel="modulepreload" href="world/world.js" fetchpriority="low">
-  <link rel="modulepreload" href="world/kit.js" fetchpriority="low">
-  <link rel="modulepreload" href="world/plots.js" fetchpriority="low">
-  <link rel="modulepreload" href="vendor/three.min.js" fetchpriority="low">
+  <link rel="preload" href="content/profile.json" as="fetch" crossorigin>
+  <link rel="preload" href="content/photo.webp" as="image">
+  <link rel="preload" href="fonts/anek-bangla-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="modulepreload" href="motion.js">
 </head>
 <body>
   <!-- The details come from content/profile.json. site.js fills in each data-field.
-       Missing values and values that start with "TODO:" are left out.
-       world/ draws the 3D blocks; each block belongs to the section with the same id.
-       stills/ has a picture of each block. It shows until the 3D is ready, and stays
-       on a device that cannot run it. Take new pictures after changing the 3D. -->
-  <a class="skip" href="#about">Skip to content</a>
+       Missing values and values that start with "TODO:" are left out. -->
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- The landscapes behind the page. motion.js shows the one that a section names
+       in data-view. They are plain pictures moved by CSS, never WebGL, which some
+       phones refuse to start. -->
+  <div class="scenery" aria-hidden="true">
+    <div class="view mountains shown">
+      <img class="far" src="scenery/mountains-far.svg" alt="" width="1600" height="800">
+      <img class="near" src="scenery/mountains-near.svg" alt="" width="1600" height="800">
+    </div>
+    <div class="view valley">
+      <img class="far" loading="lazy" src="scenery/valley-far.svg" alt="" width="1600" height="800">
+      <img class="near" loading="lazy" src="scenery/valley-near.svg" alt="" width="1600" height="800">
+    </div>
+    <div class="view oasis">
+      <img class="far" loading="lazy" src="scenery/oasis-far.svg" alt="" width="1600" height="800">
+      <img class="near" loading="lazy" src="scenery/oasis-near.svg" alt="" width="1600" height="800">
+    </div>
+    <div class="view sea">
+      <img class="far" loading="lazy" src="scenery/sea-far.svg" alt="" width="1600" height="800">
+      <img class="near" loading="lazy" src="scenery/sea-near.svg" alt="" width="1600" height="800">
+    </div>
+    <i class="cloud"></i><i class="cloud"></i><i class="cloud"></i>
+    <div class="birds">
+      <svg viewBox="0 0 60 24"><path class="wing" d="M30 14C24 4 12 2 2 8C14 7 22 10 30 18z"/><path class="wing" d="M30 14C36 4 48 2 58 8C46 7 38 10 30 18z"/></svg>
+      <svg viewBox="0 0 60 24"><path class="wing" d="M30 14C24 4 12 2 2 8C14 7 22 10 30 18z"/><path class="wing" d="M30 14C36 4 48 2 58 8C46 7 38 10 30 18z"/></svg>
+      <svg viewBox="0 0 60 24"><path class="wing" d="M30 14C24 4 12 2 2 8C14 7 22 10 30 18z"/><path class="wing" d="M30 14C36 4 48 2 58 8C46 7 38 10 30 18z"/></svg>
+    </div>
+    <i class="leaf"></i><i class="leaf"></i><i class="leaf"></i><i class="leaf"></i><i class="leaf"></i><i class="leaf"></i><i class="leaf"></i>
+  </div>
 
   <nav aria-label="Main">
-    <a href="#about">About</a>
     <a href="#projects">Projects</a>
     <a href="#experience">Experience</a>
     <a href="#online">Websites</a>
@@ -31,110 +55,64 @@
     <a href="#contact">Contact</a>
   </nav>
 
-  <main>
-    <header id="top">
-      <picture class="still">
-        <source media="(min-width: 60rem), (min-width: 37.5rem) and (min-aspect-ratio: 5/4)" srcset="stills/top-wide.webp">
-        <img src="stills/top.webp" alt="" fetchpriority="high">
-      </picture>
-      <div class="hello">
-        <h1 data-field="name">Nur Mohammad</h1>
-        <p data-field="profession">Plumbing Supervisor</p>
+  <main id="main">
+    <header class="intro" data-view="mountains">
+      <div class="stage">
+        <div class="id-card">
+          <div class="photo" data-field="photo" hidden></div>
+          <h1 data-field="name">Nur Mohammad</h1>
+          <p class="profession" data-field="profession"></p>
+          <p class="place" data-field="place"></p>
+          <a class="button" href="#contact">Get in touch</a>
+        </div>
       </div>
+      <div class="about" data-field="intro"></div>
     </header>
 
     <p class="notice" id="notice" role="status" hidden>The details could not be loaded. Please refresh the page.</p>
     <noscript><p class="notice">This page needs JavaScript to show the details.</p></noscript>
 
-    <section id="about">
-      <picture class="still">
-        <source media="(min-width: 60rem), (min-width: 37.5rem) and (min-aspect-ratio: 5/4)" srcset="stills/about-wide.webp">
-        <img src="stills/about.webp" alt="" loading="lazy">
-      </picture>
-      <div class="card">
-        <h2>About</h2>
-        <div class="who">
-          <div class="photo" data-field="photo" hidden></div>
-          <div>
-            <p class="work" data-field="work"></p>
-            <p class="place" data-field="place"></p>
-          </div>
+    <section id="projects" data-view="valley">
+      <h2>Projects</h2>
+      <div class="records trail" data-field="projects"></div>
+    </section>
+
+    <section id="experience" data-view="valley">
+      <h2>Experience</h2>
+      <div class="records" data-field="experience"></div>
+    </section>
+
+    <section id="online" data-view="oasis">
+      <h2>Websites</h2>
+      <div class="records floating" data-field="digitalProjects"></div>
+    </section>
+
+    <section id="skills" data-view="oasis">
+      <h2>Skills</h2>
+      <ul class="skills" data-field="skills"></ul>
+      <div class="facts">
+        <div>
+          <h3>Education</h3>
+          <ul data-field="education"></ul>
         </div>
-        <p data-field="intro"></p>
-      </div>
-    </section>
-
-    <section id="projects">
-      <picture class="still">
-        <source media="(min-width: 60rem), (min-width: 37.5rem) and (min-aspect-ratio: 5/4)" srcset="stills/projects-wide.webp">
-        <img src="stills/projects.webp" alt="" loading="lazy">
-      </picture>
-      <div class="card">
-        <h2>Projects</h2>
-        <div class="records" data-field="projects"></div>
-      </div>
-    </section>
-
-    <section id="experience">
-      <picture class="still">
-        <source media="(min-width: 60rem), (min-width: 37.5rem) and (min-aspect-ratio: 5/4)" srcset="stills/experience-wide.webp">
-        <img src="stills/experience.webp" alt="" loading="lazy">
-      </picture>
-      <div class="card">
-        <h2>Experience</h2>
-        <div class="records" data-field="experience"></div>
-      </div>
-    </section>
-
-    <section id="online">
-      <picture class="still">
-        <source media="(min-width: 60rem), (min-width: 37.5rem) and (min-aspect-ratio: 5/4)" srcset="stills/online-wide.webp">
-        <img src="stills/online.webp" alt="" loading="lazy">
-      </picture>
-      <div class="card">
-        <h2>Websites</h2>
-        <div class="records" data-field="digitalProjects"></div>
-      </div>
-    </section>
-
-    <section id="skills">
-      <picture class="still">
-        <source media="(min-width: 60rem), (min-width: 37.5rem) and (min-aspect-ratio: 5/4)" srcset="stills/skills-wide.webp">
-        <img src="stills/skills.webp" alt="" loading="lazy">
-      </picture>
-      <div class="card">
-        <h2>Skills</h2>
-        <ul class="skills" data-field="skills"></ul>
-        <div class="facts">
-          <div>
-            <h3>Education</h3>
-            <ul data-field="education"></ul>
-          </div>
-          <div>
-            <h3>Software</h3>
-            <ul data-field="technicalSkills"></ul>
-          </div>
-          <div>
-            <h3>Languages</h3>
-            <ul data-field="languages"></ul>
-          </div>
-          <div>
-            <h3>Licences</h3>
-            <ul data-field="licenses"></ul>
-          </div>
+        <div>
+          <h3>Software</h3>
+          <ul data-field="technicalSkills"></ul>
+        </div>
+        <div>
+          <h3>Languages</h3>
+          <ul data-field="languages"></ul>
+        </div>
+        <div>
+          <h3>Licences</h3>
+          <ul data-field="licenses"></ul>
         </div>
       </div>
     </section>
 
-    <section id="contact">
-      <picture class="still">
-        <source media="(min-width: 60rem), (min-width: 37.5rem) and (min-aspect-ratio: 5/4)" srcset="stills/contact-wide.webp">
-        <img src="stills/contact.webp" alt="" loading="lazy">
-      </picture>
-      <div class="card">
-        <h2>Contact</h2>
-        <ul class="contact" data-field="contact"></ul>
-      </div>
+    <section id="contact" data-view="sea">
+      <h2>Contact</h2>
+      <ul class="contact" data-field="contact"></ul>
     </section>
   </main>
 </body>

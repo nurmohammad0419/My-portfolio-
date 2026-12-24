@@ -10,141 +10,285 @@
 [hidden] { display: none !important; }
 
 :root {
-  --ink: #12302f;
-  --soft: #41605d;
-  --line: #dfe9e7;
-  --green: #00796b;
-  --water: #1a9fc0;
+  --ink: #10312e;
+  --soft: #2f4b47;
+  --paper: #b5dcee;
+  --green: #005f54;
   --yellow: #ffd25e;
-  --gutter: clamp(1rem, 5vw, 5rem);
+  --gutter: clamp(1.25rem, 6vw, 6rem);
 }
 
-html { scroll-behavior: smooth; background: linear-gradient(#8fcfd6, #fbe9cf) fixed; }
+html { scroll-behavior: smooth; background: var(--paper); }
 
 body {
   color: var(--ink);
-  font: 400 1.125rem/1.55 "Anek Bangla", system-ui, sans-serif;
+  font: 400 1.125rem/1.6 "Anek Bangla", system-ui, sans-serif;
   overflow-wrap: break-word;
 }
 
 a { color: inherit; text-underline-offset: .2em; }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
-ul { list-style: none; padding: 0; }
 
 .skip { position: absolute; left: -999px; }
-.skip:focus { left: 1rem; top: 1rem; z-index: 4; padding: .5rem 1rem; background: #fff; }
+.skip:focus { left: 1rem; top: 1rem; z-index: 2; padding: .5rem 1rem; background: #fff; }
 
-.world { position: fixed; top: 0; left: 0; z-index: -1; visibility: hidden; width: 100%; height: 100vh; height: 100lvh; }
-.world-on .world { visibility: visible; }
+/* Landscapes behind everything. Their colours stay light, so dark text reads well on them. */
+.scenery { position: fixed; top: 0; left: 0; z-index: -1; width: 100%; height: 100vh; height: 100lvh; overflow: hidden; pointer-events: none; }
+.view { position: absolute; inset: 0; visibility: hidden; }
+.view.shown { visibility: visible; }
+/* The other landscapes wait until the page itself has loaded */
+.scenery:not(.ready) .view:not(.shown) { display: none; }
+.view img { position: absolute; left: 50%; bottom: -5%; width: max(108%, 128vh); height: auto; max-width: none; translate: -50% 0; }
+.mountains { background: radial-gradient(circle at 74% 24%, #fffdf2 0 2.6rem, rgb(255 246 214 / .75) 2.8rem, transparent 14rem), linear-gradient(#b5dcee, #fbe3d6 62%); }
+.valley { background: radial-gradient(circle at 22% 17%, #fffef4 0 2.6rem, rgb(255 250 214 / .8) 2.8rem, transparent 14rem), linear-gradient(#9fd8f1, #e8f7ee 62%); }
+.oasis { background: radial-gradient(circle at 76% 20%, #fffbe6 0 3rem, rgb(255 238 178 / .85) 3.2rem, transparent 17rem), linear-gradient(#b4dfe8, #fdeccb 58%); }
+.sea { background: radial-gradient(circle at 50% 56%, #fff7da 0 4rem, rgb(255 226 160 / .85) 4.2rem, transparent 20rem), linear-gradient(#b5cdea, #f9d2b8 58%); }
+.sea .near { animation: ebb 7s ease-in-out infinite alternate; }
+@keyframes ebb { from { translate: -50.6% 0; } to { translate: -49.4% 1.2%; } }
 
-nav {
-  position: fixed;
-  z-index: 3;
-  top: .75rem;
-  left: 50%;
-  translate: -50%;
-  display: flex;
-  max-width: calc(100% - 1rem);
-  padding: 0 .5rem;
-  border-radius: 1.4rem;
-  background: #fff;
-  box-shadow: 0 .5rem 1.5rem rgb(18 48 47 / .2);
+.cloud { position: absolute; top: var(--y); left: 0; width: var(--size); aspect-ratio: 3; background: url("scenery/cloud.svg") center / contain no-repeat; opacity: .85; animation: drift var(--time) var(--start) linear infinite; }
+.cloud:nth-of-type(1) { --y: 9%; --size: 11rem; --time: 80s; --start: -30s; }
+.cloud:nth-of-type(2) { --y: 21%; --size: 8rem; --time: 105s; --start: -78s; }
+.cloud:nth-of-type(3) { --y: 32%; --size: 6rem; --time: 130s; --start: -50s; }
+@keyframes drift { from { transform: translateX(-12rem); } to { transform: translateX(100vw); } }
+
+.birds { position: absolute; top: 15%; left: 0; animation: fly 34s -9s linear infinite; }
+.birds svg { position: absolute; width: 1.9rem; overflow: visible; fill: #4c6c7a; }
+.birds svg:nth-child(2) { left: 2.6rem; top: 1.4rem; width: 1.5rem; }
+.birds svg:nth-child(3) { left: -2.2rem; top: 1.9rem; width: 1.35rem; }
+.wing { transform-origin: 30px 15px; animation: flap .55s ease-in-out infinite alternate; }
+.birds svg:nth-child(2) .wing { animation-delay: -.2s; }
+.birds svg:nth-child(3) .wing { animation-delay: -.4s; }
+@keyframes fly { from { transform: translate(-5rem, 3rem); } 50% { transform: translate(50vw, -1rem); } to { transform: translate(calc(100vw + 5rem), 2rem); } }
+@keyframes flap { from { transform: scaleY(1); } to { transform: scaleY(-.45); } }
+
+.leaf { position: absolute; top: 0; left: var(--x); width: var(--size); height: calc(var(--size) * .55); border-radius: 100% 0; background: linear-gradient(20deg, #6fb873 50%, #92d08d 50%); animation: fall var(--time) var(--start) linear infinite; }
+.leaf:nth-of-type(4) { --x: 8%; --size: 1.1rem; --time: 17s; --start: -3s; }
+.leaf:nth-of-type(5) { --x: 24%; --size: 0.8rem; --time: 23s; --start: -16s; }
+.leaf:nth-of-type(6) { --x: 43%; --size: 1rem; --time: 20s; --start: -9s; }
+.leaf:nth-of-type(7) { --x: 60%; --size: 0.75rem; --time: 26s; --start: -21s; }
+.leaf:nth-of-type(8) { --x: 74%; --size: 1.15rem; --time: 18s; --start: -13s; }
+.leaf:nth-of-type(9) { --x: 90%; --size: 0.85rem; --time: 22s; --start: -5s; }
+.leaf:nth-of-type(10) { --x: 98%; --size: 1rem; --time: 25s; --start: -18s; }
+.leaf:nth-of-type(3n) { background: linear-gradient(20deg, #eebf4e 50%, #ffd97c 50%); }
+@keyframes fall {
+  from { transform: translate(0, -5vh) rotate(0) rotateX(0); }
+  25% { transform: translate(-3rem, 22vh) rotate(110deg) rotateX(160deg); }
+  50% { transform: translate(1rem, 49vh) rotate(170deg) rotateX(330deg); }
+  75% { transform: translate(-4rem, 76vh) rotate(290deg) rotateX(500deg); }
+  to { transform: translate(-1rem, 105vh) rotate(360deg) rotateX(720deg); }
 }
-nav a { padding: .6rem .75rem .5rem; font-weight: 600; font-size: 1rem; text-decoration: none; white-space: nowrap; }
-nav a:hover, nav a[aria-current] { color: var(--green); }
 
-h1 { font-size: clamp(2rem, min(11.2vw, 1.4rem + 3.5vw), 5.5rem); font-weight: 800; line-height: 1; letter-spacing: -.02em; }
-h2 { font-size: 2.1rem; font-weight: 800; line-height: 1.1; margin-bottom: .9rem; }
-h3 { font-size: 1.2rem; font-weight: 700; line-height: 1.3; }
+.letter { display: inline-block; transform-origin: 50% 100%; }
 
-/* Every section opens on its block, with the card rising from below. The picture
-   stays behind the card and gives way once the 3D world is running. */
-header, section { display: grid; grid-template-columns: minmax(0, 1fr); }
-header { height: 150vh; height: 150svh; }
-.still, .hello, .card { grid-area: 1 / 1; }
-.still { position: sticky; top: 0; z-index: -2; height: 100vh; height: 100lvh; transition: opacity .5s; }
-.still img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.world-on .still { opacity: 0; }
+nav { display: flex; flex-wrap: wrap; gap: 0 1.5rem; padding: 1rem var(--gutter); }
+nav a { padding: .5rem 0; font-weight: 500; }
+nav a:not(:hover) { text-decoration: none; }
 
-.hello { padding: 5rem var(--gutter) 0; text-align: center; }
-.hello p { margin-top: .4rem; font-size: 1.3rem; font-weight: 600; }
-.notice { padding: 2rem var(--gutter); font-weight: 600; text-align: center; }
+h1, h2, h3 { line-height: 1.2; text-wrap: balance; }
+h1 { font-size: 2.6rem; font-weight: 800; letter-spacing: -.01em; }
+h2 { perspective: 600px; font-size: clamp(2.25rem, 5vw, 3.5rem); font-weight: 800; text-align: center; margin-bottom: 1.75rem; }
+h3 { font-size: 1.375rem; font-weight: 700; }
+ul { list-style: none; padding: 0; }
 
-.card {
-  align-self: start;
-  justify-self: center;
-  width: min(34rem, 100% - 2 * var(--gutter));
-  margin: 62vh 0 45vh;
-  margin: 62svh 0 45svh;
-  padding: 1.5rem 1.35rem;
-  border-radius: 1.5rem;
-  background: #fff;
-  box-shadow: 0 1.5rem 3rem rgb(18 48 47 / .25);
+main { overflow-x: clip; }
+section { padding: clamp(2.5rem, 6vw, 5rem) var(--gutter); }
+.notice { padding: 0 var(--gutter) 3rem; font-weight: 600; text-align: center; }
+
+/* Opening card ------------------------------------------------------------- */
+
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 3rem clamp(2rem, 7vw, 7rem);
+  max-width: 78rem;
+  min-height: min(46rem, 85svh);
+  margin: 0 auto;
+  padding: 2rem var(--gutter) 3rem;
 }
+.intro .stage { order: 1; padding: 5rem 1.5rem 2rem; }
+.about { max-width: 36em; padding: 1.5rem; border-radius: 1.4rem; font-size: clamp(1.125rem, 1.5vw, 1.3rem); }
 
-.who { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
-.photo img { display: block; width: 6rem; height: 6rem; border-radius: 50%; object-fit: cover; }
-.work { font-weight: 700; line-height: 1.35; }
-.place, .where, .when { color: var(--soft); }
-
-.records article + article { margin-top: 1.25rem; padding-top: 1.25rem; border-top: 2px solid var(--line); }
-.where { font-weight: 500; }
-.when + p { margin-top: .35rem; }
-.highlights { margin-top: .5rem; }
-.highlights li { padding: .2rem 0 .2rem 1.25rem; line-height: 1.45; position: relative; }
-.highlights li::before { content: ""; position: absolute; left: .1rem; top: .8rem; width: .4rem; height: .4rem; border-radius: 50%; background: var(--water); }
-.channels { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin-top: .25rem; }
-.channels a { display: inline-block; padding: .45rem 0; font-weight: 600; }
-
-/* A pipe end in front of each skill */
-.skills li { position: relative; padding: .35rem 0 .35rem 1.6rem; font-weight: 500; line-height: 1.4; }
-.skills li::before { content: ""; position: absolute; left: 0; top: .7rem; width: .9rem; height: .9rem; border: 4px solid var(--water); border-radius: 50%; }
-.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr)); gap: 1.25rem; margin-top: 1.25rem; padding-top: 1.25rem; border-top: 2px solid var(--line); }
-
-#contact .card { margin-bottom: 6vh; }
-.contact a { display: block; padding: .65rem 0; font-weight: 600; overflow-wrap: anywhere; }
-.contact a[href^="mailto:"] { margin-bottom: .5rem; padding: .85rem 1rem; border-radius: .9rem; background: var(--green); color: #fff; text-align: center; text-decoration: none; }
-.contact a[href^="mailto:"]:hover { background: var(--ink); }
-
-/* Opened with ?check: how the 3D did on this device */
-.check { position: fixed; inset: auto .5rem .5rem; z-index: 5; padding: 1rem; border-radius: 1rem; background: var(--ink); color: #fff; font: 600 1rem/1.5 ui-monospace, monospace; white-space: pre-wrap; }
-
-/* The names over the blocks in the first view */
-.tag {
-  position: fixed;
+/* Glass: the landscape shows through, blurred, with a bright edge and a streak of light */
+.id-card, .about, .records article, .skills, .facts > div {
+  --tint: 255 255 255;
+  position: relative;
+  border: 1px solid rgb(255 255 255 / .75);
+  background: linear-gradient(135deg, rgb(var(--tint) / .72), rgb(var(--tint) / .42) 45%, rgb(var(--tint) / .6));
+  -webkit-backdrop-filter: blur(9px) saturate(1.5);
+  backdrop-filter: blur(9px) saturate(1.5);
+  box-shadow: inset 0 1px 0 #fff, inset 0 0 1.5rem rgb(255 255 255 / .35), 0 1.5rem 2.25rem -1.25rem rgb(16 49 46 / .45);
+}
+.records article, .facts > div, .about { overflow: hidden; }
+.records article::after, .facts > div::after, .about::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
   top: 0;
   left: 0;
-  z-index: 1;
-  padding: .55rem .7rem .45rem;
-  border-radius: .6rem;
-  background: var(--ink);
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / .6), transparent);
+  transform: translateX(var(--shine, 60%)) skewX(-18deg);
+}
+
+.id-card {
+  width: min(24rem, 100%);
+  margin: 0 auto;
+  padding: 1.75rem 1.5rem;
+  border-radius: 1.6rem;
+  text-align: center;
+  transform-origin: 50% 100%;
+}
+.photo img { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; }
+.id-card .photo {
+  width: 13rem;
+  margin: -6rem auto 1rem;
+  padding: .6rem;
+  border: 1px solid rgb(255 255 255 / .85);
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgb(255 255 255 / .8), rgb(255 255 255 / .25) 50%, rgb(255 255 255 / .6));
+  box-shadow: inset 0 1px 0 #fff, 0 1.5rem 2rem -1rem rgb(16 49 46 / .5);
+}
+.profession { font-size: 1.25rem; font-weight: 600; line-height: 1.4; margin-top: .25rem; }
+.place { color: var(--soft); }
+.button {
+  display: block;
+  margin-top: 1.25rem;
+  padding: .8rem 1rem .7rem;
+  border-radius: .8rem;
+  background: var(--green);
   color: #fff;
   font-weight: 600;
-  font-size: 1rem;
-  line-height: 1;
   text-decoration: none;
+  box-shadow: 0 1rem 1.25rem -.7rem rgb(0 121 107 / .6);
 }
-.tag:hover { background: var(--green); }
+.button:hover { background: var(--ink); }
 
-@media (max-width: 32rem) {
-  /* About is one swipe away, so the small menu starts at Projects */
-  nav a[href="#about"] { display: none; }
-  nav a { padding-inline: .42rem; }
+/* Cards -------------------------------------------------------------------- */
+
+.records article, .facts > div {
+  padding: 1.5rem;
+  border-radius: 1.4rem;
 }
-@media (max-width: 22rem) {
-  nav { padding: 0 .25rem; }
-  nav a { padding-inline: .28rem; font-size: .875rem; }
+.when { font-weight: 600; color: var(--soft); }
+.where { color: var(--soft); margin-top: .15rem; }
+.records .where + p:not(.where), .records h3 + p:not(.where), .records .rest * + ul, .records .channels { margin-top: .6rem; }
+.records ul:not(.channels) { padding-left: 1.1em; list-style: disc; }
+.records ul:not(.channels) li + li { margin-top: .3rem; }
+.records li::marker { color: var(--green); }
+.channels { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+.channels a { display: inline-block; padding: .3rem 0; font-weight: 500; }
+
+#experience .records { display: grid; gap: 1.5rem; max-width: 60rem; margin: 0 auto; }
+#experience summary > div { display: grid; grid-template-columns: 11.5rem minmax(0, 1fr); gap: 0 2rem; }
+#experience .when { grid-row: span 2; }
+#experience .rest { margin-left: 13.5rem; }
+
+.floating { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; max-width: 60rem; margin: 0 auto; }
+
+/* Three tints of glass in turn */
+:is(.trail, .floating) article:nth-child(3n + 1) { --tint: 190 240 226; }
+:is(.trail, .floating) article:nth-child(3n + 2) { --tint: 255 228 150; }
+
+/* Projects: boxes on both sides of a glass water pipe that winds down the page.
+   motion.js lays the pipe between them and fills it as the page scrolls. */
+.trail { position: relative; display: grid; gap: 1.75rem; max-width: 60rem; margin: 0 auto; }
+.trail article { width: 43%; }
+.trail article:nth-child(even) { justify-self: end; }
+.trail article + article { margin-top: -3rem; }
+.pipe { position: absolute; z-index: -1; top: 0; left: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; fill: none; stroke-linecap: round; }
+.pipe .glass { stroke: rgb(255 255 255 / .6); stroke-width: 20; }
+.pipe .water { stroke: #2f9fc9; stroke-width: 11; }
+.pipe .glint { stroke: rgb(255 255 255 / .85); stroke-width: 2.5; transform: translate(-3.5px, -2px); }
+.pipe .joint { fill: #ffd25e; stroke: #fff; stroke-width: 3; }
+.pipe .joint.dry { fill: #fff; }
+.pipe .drop { fill: #2f9fc9; stroke: #fff; stroke-width: 2.5; }
+
+/* Boxes that open */
+summary { position: relative; padding-right: 2.5rem; list-style: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+summary::-webkit-details-marker { display: none; }
+summary::before, summary::after {
+  content: "";
+  position: absolute;
+  top: calc(50% - 1rem);
+  right: 0;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: linear-gradient(var(--ink) 0 0) center / .8rem 2px no-repeat;
 }
-/* Cards beside the world; world/world.js uses the same query */
-@media (min-width: 60rem), (min-width: 37.5rem) and (min-aspect-ratio: 5/4) {
-  .hello { padding-top: 36vh; text-align: left; }
-  h1 { max-width: 40vw; }
-  .card { justify-self: start; width: min(34rem, 42vw); margin: 40vh 0 45vh var(--gutter); }
+summary::before { background-color: rgb(255 255 255 / .75); }
+summary::after { transform: rotate(90deg); }
+[open] > summary::after { transform: none; }
+.rest { margin-top: .6rem; }
+
+.skills { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; max-width: 56rem; margin: 0 auto; padding: 1.5rem 1rem; border-radius: 1.6rem; }
+.skills li { padding: .5rem 1rem .4rem; border: 1px solid #fff; border-radius: .8rem; background: rgb(255 255 255 / .6); font-weight: 600; line-height: 1.35; text-align: center; }
+
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1.5rem; max-width: 72rem; margin: 3rem auto 0; }
+.facts h3 { margin-bottom: .5rem; color: var(--green); }
+.facts li { padding: .2rem 0; }
+
+/* Tall enough to reach the middle of the screen, which brings in the sea */
+#contact { min-height: 80vh; min-height: 80svh; padding-bottom: clamp(4rem, 9vw, 8rem); }
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .25rem 2rem;
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 2.25rem 1.5rem;
+  border-radius: 1.6rem;
+  border: 1px solid rgb(255 255 255 / .5);
+  background: linear-gradient(135deg, rgb(0 95 84 / .82), rgb(0 80 71 / .76));
+  -webkit-backdrop-filter: blur(9px) saturate(1.5);
+  backdrop-filter: blur(9px) saturate(1.5);
+  color: #fff;
+  font-size: clamp(1.25rem, 3vw, 1.75rem);
+  font-weight: 600;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .6), 0 2rem 2.5rem -1.5rem rgb(0 60 53 / .6);
 }
-/* A phone on its side has no room for the names */
-@media (max-height: 30rem) {
-  .tag { display: none; }
+.contact li { min-width: 0; overflow-wrap: anywhere; }
+.contact a { display: inline-block; padding: .4rem 0; }
+.contact :focus-visible, .button:focus-visible { outline-color: var(--yellow); }
+
+@media (max-width: 56rem) {
+  nav { gap: 0 .9rem; font-size: 1rem; }
+  .intro { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-top: 0; gap: 1rem; }
+  .intro .stage { order: 0; padding: 5.5rem 0 1rem; }
+  .about { margin: 0 auto; }
+  .id-card { width: min(18.5rem, 100%); padding: 1.25rem; }
+  .id-card .photo { width: 11rem; margin-top: -5.5rem; }
+  h1 { font-size: 2.1rem; }
+  h2 { margin-bottom: 1.25rem; }
+  h3 { font-size: 1.125rem; }
+  .profession { font-size: 1.05rem; }
+  .button { margin-top: 1rem; padding: .65rem 1rem .55rem; }
+  .about, .records article, .facts > div { padding: .9rem 1rem .8rem; border-radius: 1.1rem; font-size: 1rem; line-height: 1.5; }
+  .when, .where { font-size: .9375rem; line-height: 1.4; }
+  .trail { gap: 1.1rem; }
+  .trail article { width: 80%; }
+  .trail article + article { margin-top: 0; }
+  #experience .records { gap: 1rem; }
+  #experience summary > div { display: block; }
+  #experience .rest { margin-left: 0; }
+  .floating { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: .45rem; padding: .7rem; }
+  .skills li { display: grid; place-content: center; padding: .4rem .5rem .3rem; font-size: .9375rem; line-height: 1.25; }
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; margin-top: 1.5rem; }
+  .facts li { line-height: 1.35; }
+  .contact { padding: 1.25rem 1rem; font-size: 1.125rem; }
 }
+
+/* Kept as finished pictures, so that the browser only moves them and never draws them again */
+@media (prefers-reduced-motion: no-preference) {
+  .id-card, .about, .records article, .skills, .skills li, .facts > div, .contact, .letter { will-change: transform; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .scenery * { animation-play-state: paused !important; }
 }
