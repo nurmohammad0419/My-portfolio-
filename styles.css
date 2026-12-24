@@ -12,7 +12,7 @@
 :root {
   --ink: #10312e;
   --soft: #47635f;
-  --paper: #eaf1f0;
+  --paper: #b5dcee;
   --green: #00796b;
   --yellow: #ffd25e;
   --gutter: clamp(1.25rem, 6vw, 6rem);
@@ -33,36 +33,51 @@ a { color: inherit; text-underline-offset: .2em; }
 .skip { position: absolute; left: -999px; }
 .skip:focus { left: 1rem; top: 1rem; z-index: 2; padding: .5rem 1rem; background: #fff; }
 
-/* Glossy drops behind everything, drifting up without end */
-.drops { position: fixed; top: 0; left: 0; z-index: -1; width: 100%; height: 100vh; height: 100lvh; overflow: hidden; pointer-events: none; }
-.drops i {
-  --light: #c9f5ee;
-  --tone: #93e0d5;
-  --shade: #5db9ad;
-  position: absolute;
-  top: 0;
-  left: var(--x);
-  width: var(--size);
-  height: var(--size);
-  border-radius: 50%;
-  background:
-    radial-gradient(circle at 34% 26%, #fff 0 5%, rgb(255 255 255 / .75) 9%, transparent 22%),
-    radial-gradient(circle at 40% 32%, var(--light), var(--tone) 58%, var(--shade));
-  animation: rise var(--time) var(--start) linear infinite;
-}
-.drops i:nth-child(1) { --x: 4%; --size: 5.5rem; --time: 62s; --start: -8s; }
-.drops i:nth-child(2) { --x: 82%; --size: 8rem; --time: 54s; --start: -30s; }
-.drops i:nth-child(3) { --x: 64%; --size: 3.5rem; --time: 46s; --start: -12s; --light: #ffe9a8; --tone: #ffd25e; --shade: #dba52c; }
-.drops i:nth-child(4) { --x: 20%; --size: 3rem; --time: 50s; --start: -41s; --light: #ffffff; --tone: #f3f8f7; --shade: #c3d3d0; }
-.drops i:nth-child(5) { --x: 92%; --size: 4rem; --time: 58s; --start: -3s; --light: #ffe9a8; --tone: #ffd25e; --shade: #dba52c; }
-.drops i:nth-child(6) { --x: 42%; --size: 6.5rem; --time: 66s; --start: -52s; }
-.drops i:nth-child(7) { --x: -4%; --size: 7.5rem; --time: 60s; --start: -36s; }
-.drops i:nth-child(8) { --x: 74%; --size: 5rem; --time: 48s; --start: -27s; --light: #ffffff; --tone: #f3f8f7; --shade: #c3d3d0; }
-.drops i:nth-child(9) { --x: 32%; --size: 2.5rem; --time: 44s; --start: -20s; --light: #ffe9a8; --tone: #ffd25e; --shade: #dba52c; }
-@keyframes rise {
-  from { transform: translateY(108vh); }
-  50% { transform: translate(1.5rem, 44vh); }
-  to { transform: translateY(-20vh); }
+/* Landscapes behind everything. Their colours stay light, so dark text reads well on them. */
+.scenery { position: fixed; top: 0; left: 0; z-index: -1; width: 100%; height: 100vh; height: 100lvh; overflow: hidden; pointer-events: none; }
+.view { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 1.1s, visibility 0s 1.1s; }
+.view.shown { opacity: 1; visibility: visible; transition: opacity 1.1s; }
+/* The other landscapes wait until the page itself has loaded */
+.scenery:not(.ready) .view:not(.shown) { display: none; }
+.view img { position: absolute; left: 50%; bottom: -5%; width: max(108%, 128vh); height: auto; max-width: none; translate: -50% 0; }
+.mountains { background: radial-gradient(circle at 74% 24%, #fffdf2 0 2.6rem, rgb(255 246 214 / .75) 2.8rem, transparent 14rem), linear-gradient(#b5dcee, #fbe3d6 62%); }
+.valley { background: radial-gradient(circle at 22% 17%, #fffef4 0 2.6rem, rgb(255 250 214 / .8) 2.8rem, transparent 14rem), linear-gradient(#9fd8f1, #e8f7ee 62%); }
+.oasis { background: radial-gradient(circle at 76% 20%, #fffbe6 0 3rem, rgb(255 238 178 / .85) 3.2rem, transparent 17rem), linear-gradient(#b4dfe8, #fdeccb 58%); }
+.sea { background: radial-gradient(circle at 50% 56%, #fff7da 0 4rem, rgb(255 226 160 / .85) 4.2rem, transparent 20rem), linear-gradient(#b5cdea, #f9d2b8 58%); }
+.sea .near { animation: ebb 7s ease-in-out infinite alternate; }
+@keyframes ebb { from { translate: -50.6% 0; } to { translate: -49.4% 1.2%; } }
+
+.cloud { position: absolute; top: var(--y); left: 0; width: var(--size); aspect-ratio: 3; background: url("scenery/cloud.svg") center / contain no-repeat; opacity: .85; animation: drift var(--time) var(--start) linear infinite; }
+.cloud:nth-of-type(1) { --y: 9%; --size: 11rem; --time: 80s; --start: -30s; }
+.cloud:nth-of-type(2) { --y: 21%; --size: 8rem; --time: 105s; --start: -78s; }
+.cloud:nth-of-type(3) { --y: 32%; --size: 6rem; --time: 130s; --start: -50s; }
+@keyframes drift { from { transform: translateX(-12rem); } to { transform: translateX(100vw); } }
+
+.birds { position: absolute; top: 15%; left: 0; animation: fly 34s -9s linear infinite; }
+.birds svg { position: absolute; width: 1.9rem; overflow: visible; fill: #4c6c7a; }
+.birds svg:nth-child(2) { left: 2.6rem; top: 1.4rem; width: 1.5rem; }
+.birds svg:nth-child(3) { left: -2.2rem; top: 1.9rem; width: 1.35rem; }
+.wing { transform-origin: 30px 15px; animation: flap .55s ease-in-out infinite alternate; }
+.birds svg:nth-child(2) .wing { animation-delay: -.2s; }
+.birds svg:nth-child(3) .wing { animation-delay: -.4s; }
+@keyframes fly { from { transform: translate(-5rem, 3rem); } 50% { transform: translate(50vw, -1rem); } to { transform: translate(calc(100vw + 5rem), 2rem); } }
+@keyframes flap { from { transform: scaleY(1); } to { transform: scaleY(-.45); } }
+
+.leaf { position: absolute; top: 0; left: var(--x); width: var(--size); height: calc(var(--size) * .55); border-radius: 100% 0; background: linear-gradient(20deg, #6fb873 50%, #92d08d 50%); animation: fall var(--time) var(--start) linear infinite; }
+.leaf:nth-of-type(4) { --x: 8%; --size: 1.1rem; --time: 17s; --start: -3s; }
+.leaf:nth-of-type(5) { --x: 24%; --size: 0.8rem; --time: 23s; --start: -16s; }
+.leaf:nth-of-type(6) { --x: 43%; --size: 1rem; --time: 20s; --start: -9s; }
+.leaf:nth-of-type(7) { --x: 60%; --size: 0.75rem; --time: 26s; --start: -21s; }
+.leaf:nth-of-type(8) { --x: 74%; --size: 1.15rem; --time: 18s; --start: -13s; }
+.leaf:nth-of-type(9) { --x: 90%; --size: 0.85rem; --time: 22s; --start: -5s; }
+.leaf:nth-of-type(10) { --x: 98%; --size: 1rem; --time: 25s; --start: -18s; }
+.leaf:nth-of-type(3n) { background: linear-gradient(20deg, #eebf4e 50%, #ffd97c 50%); }
+@keyframes fall {
+  from { transform: translate(0, -5vh) rotate(0) rotateX(0); }
+  25% { transform: translate(-3rem, 22vh) rotate(110deg) rotateX(160deg); }
+  50% { transform: translate(1rem, 49vh) rotate(170deg) rotateX(330deg); }
+  75% { transform: translate(-4rem, 76vh) rotate(290deg) rotateX(500deg); }
+  to { transform: translate(-1rem, 105vh) rotate(360deg) rotateX(720deg); }
 }
 
 nav { display: flex; flex-wrap: wrap; gap: 0 1.5rem; padding: 1rem var(--gutter); }
@@ -93,7 +108,7 @@ section { padding: clamp(2.5rem, 6vw, 5rem) var(--gutter); }
   padding: 2rem var(--gutter) 3rem;
 }
 .intro .stage { order: 1; padding: 5rem 1.5rem 2rem; }
-.about { max-width: 34em; font-size: clamp(1.125rem, 1.5vw, 1.3rem); }
+.about { max-width: 36em; padding: 1.5rem; border-radius: 1.4rem; background: #fff; box-shadow: var(--shadow); font-size: clamp(1.125rem, 1.5vw, 1.3rem); }
 
 .id-card {
   width: min(24rem, 100%);
@@ -217,7 +232,8 @@ section { padding: clamp(2.5rem, 6vw, 5rem) var(--gutter); }
 .facts h3 { margin-bottom: .5rem; color: var(--green); }
 .facts li { padding: .2rem 0; }
 
-#contact { padding-bottom: clamp(4rem, 9vw, 8rem); }
+/* Tall enough to reach the middle of the screen, which brings in the sea */
+#contact { min-height: 80vh; min-height: 80svh; padding-bottom: clamp(4rem, 9vw, 8rem); }
 .contact {
   display: flex;
   flex-wrap: wrap;
@@ -265,5 +281,5 @@ section { padding: clamp(2.5rem, 6vw, 5rem) var(--gutter); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .drops i { animation-play-state: paused; }
+  .scenery * { animation-play-state: paused !important; }
 }

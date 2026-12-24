@@ -18,9 +18,34 @@
        Missing values and values that start with "TODO:" are left out. -->
   <a class="skip" href="#main">Skip to content</a>
 
-  <!-- Drops that drift up behind the page. All movement on this site is CSS, never
-       WebGL, which some phones refuse to start. -->
-  <div class="drops" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <!-- The landscapes behind the page. motion.js shows the one that a section names
+       in data-view. They are plain pictures moved by CSS, never WebGL, which some
+       phones refuse to start. -->
+  <div class="scenery" aria-hidden="true">
+    <div class="view mountains shown">
+      <img class="far" src="scenery/mountains-far.svg" alt="" width="1600" height="800">
+      <img class="near" src="scenery/mountains-near.svg" alt="" width="1600" height="800">
+    </div>
+    <div class="view valley">
+      <img class="far" loading="lazy" src="scenery/valley-far.svg" alt="" width="1600" height="800">
+      <img class="near" loading="lazy" src="scenery/valley-near.svg" alt="" width="1600" height="800">
+    </div>
+    <div class="view oasis">
+      <img class="far" loading="lazy" src="scenery/oasis-far.svg" alt="" width="1600" height="800">
+      <img class="near" loading="lazy" src="scenery/oasis-near.svg" alt="" width="1600" height="800">
+    </div>
+    <div class="view sea">
+      <img class="far" loading="lazy" src="scenery/sea-far.svg" alt="" width="1600" height="800">
+      <img class="near" loading="lazy" src="scenery/sea-near.svg" alt="" width="1600" height="800">
+    </div>
+    <i class="cloud"></i><i class="cloud"></i><i class="cloud"></i>
+    <div class="birds">
+      <svg viewBox="0 0 60 24"><path class="wing" d="M30 14C24 4 12 2 2 8C14 7 22 10 30 18z"/><path class="wing" d="M30 14C36 4 48 2 58 8C46 7 38 10 30 18z"/></svg>
+      <svg viewBox="0 0 60 24"><path class="wing" d="M30 14C24 4 12 2 2 8C14 7 22 10 30 18z"/><path class="wing" d="M30 14C36 4 48 2 58 8C46 7 38 10 30 18z"/></svg>
+      <svg viewBox="0 0 60 24"><path class="wing" d="M30 14C24 4 12 2 2 8C14 7 22 10 30 18z"/><path class="wing" d="M30 14C36 4 48 2 58 8C46 7 38 10 30 18z"/></svg>
+    </div>
+    <i class="leaf"></i><i class="leaf"></i><i class="leaf"></i><i class="leaf"></i><i class="leaf"></i><i class="leaf"></i><i class="leaf"></i>
+  </div>
 
   <nav aria-label="Main">
     <a href="#projects">Projects</a>
@@ -31,7 +56,7 @@
   </nav>
 
   <main id="main">
-    <header class="intro">
+    <header class="intro" data-view="mountains">
       <div class="stage">
         <div class="id-card">
           <div class="photo" data-field="photo" hidden></div>
@@ -47,7 +72,7 @@
     <p class="notice" id="notice" role="status" hidden>The details could not be loaded. Please refresh the page.</p>
     <noscript><p class="notice">This page needs JavaScript to show the details.</p></noscript>
 
-    <section id="projects">
+    <section id="projects" data-view="valley">
       <h2>Projects</h2>
       <div class="stage">
         <div class="records carousel" data-field="projects"></div>
@@ -59,17 +84,17 @@
       </div>
     </section>
 
-    <section id="experience">
+    <section id="experience" data-view="valley">
       <h2>Experience</h2>
       <div class="records" data-field="experience"></div>
     </section>
 
-    <section id="online">
+    <section id="online" data-view="oasis">
       <h2>Websites</h2>
       <div class="records floating" data-field="digitalProjects"></div>
     </section>
 
-    <section id="skills">
+    <section id="skills" data-view="oasis">
       <h2>Skills</h2>
       <ul class="skills" data-field="skills"></ul>
       <div class="facts">
@@ -92,7 +117,7 @@
       </div>
     </section>
 
-    <section id="contact">
+    <section id="contact" data-view="sea">
       <h2>Contact</h2>
       <ul class="contact" data-field="contact"></ul>
     </section>

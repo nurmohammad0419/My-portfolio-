@@ -1,5 +1,6 @@
 // The 3D cards: the opening card and the website cards sway, the projects turn
-// on a ring and the skills circle a globe. Visitors who prefer less motion keep
+// on a ring and the skills circle a globe, in front of landscapes that change from
+// section to section. Visitors who prefer less motion keep
 // the plain layout from styles.css, where every card can still be reached.
 
 const TAU = Math.PI * 2;
@@ -46,6 +47,42 @@ function onDrag(element, { start, move, end }) {
   };
   element.addEventListener("pointerup", finish);
   element.addEventListener("pointercancel", finish);
+}
+
+/** Shows the landscape of the section in the middle of the screen. Near ground moves more than far ground. */
+function followScenery() {
+  const sections = [...document.querySelectorAll("[data-view]")];
+  const views = [...document.querySelectorAll(".view")];
+  let shown = views[0];
+  let queued = false;
+  const update = () => {
+    queued = false;
+    const middle = innerHeight / 2;
+    const section = [...sections].reverse().find((s) => s.getBoundingClientRect().top <= middle) ?? sections[0];
+    const view = views.find((v) => v.classList.contains(section.dataset.view));
+    if (view !== shown) {
+      shown.classList.remove("shown");
+      view.classList.add("shown");
+      shown = view;
+    }
+    if (calm.matches) return;
+    const parts = sections.filter((s) => s.dataset.view === section.dataset.view);
+    const top = parts[0].getBoundingClientRect().top;
+    const bottom = parts[parts.length - 1].getBoundingClientRect().bottom;
+    const passed = Math.max(0, Math.min(1, (middle - top) / (bottom - top))) - 0.5;
+    view.querySelector(".far").style.transform = `translateY(${passed * 16}px)`;
+    view.querySelector(".near").style.transform = `translateY(${passed * -52}px)`;
+  };
+  const queue = () => {
+    if (!queued) requestAnimationFrame(update);
+    queued = true;
+  };
+  const ready = () => document.querySelector(".scenery").classList.add("ready");
+  if (document.readyState === "complete") ready();
+  else addEventListener("load", ready);
+  addEventListener("scroll", queue, { passive: true });
+  addEventListener("resize", queue);
+  update();
 }
 
 function swayIdCard() {
@@ -183,6 +220,7 @@ function spinSkills() {
   });
 }
 
+followScenery();
 if (!calm.matches) {
   swayIdCard();
   swayWebsites();
