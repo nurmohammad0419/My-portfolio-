@@ -9,11 +9,17 @@
   <link rel="preload" href="fonts/anek-bangla-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <script src="site.js" defer></script>
+  <link rel="modulepreload" href="world/world.js" fetchpriority="low">
+  <link rel="modulepreload" href="world/kit.js" fetchpriority="low">
+  <link rel="modulepreload" href="world/plots.js" fetchpriority="low">
+  <link rel="modulepreload" href="vendor/three.min.js" fetchpriority="low">
 </head>
 <body>
   <!-- The details come from content/profile.json. site.js fills in each data-field.
        Missing values and values that start with "TODO:" are left out.
-       world/ draws the 3D blocks; each block belongs to the section with the same id. -->
+       world/ draws the 3D blocks; each block belongs to the section with the same id.
+       stills/ has a picture of each block. It shows until the 3D is ready, and stays
+       on a device that cannot run it. Take new pictures after changing the 3D. -->
   <a class="skip" href="#about">Skip to content</a>
 
   <nav aria-label="Main">
@@ -27,14 +33,24 @@
 
   <main>
     <header id="top">
-      <h1 data-field="name">Nur Mohammad</h1>
-      <p data-field="profession"></p>
+      <picture class="still">
+        <source media="(min-width: 60rem), (min-width: 37.5rem) and (min-aspect-ratio: 5/4)" srcset="stills/top-wide.webp">
+        <img src="stills/top.webp" alt="" fetchpriority="high">
+      </picture>
+      <div class="hello">
+        <h1 data-field="name">Nur Mohammad</h1>
+        <p data-field="profession">Plumbing Supervisor</p>
+      </div>
     </header>
 
     <p class="notice" id="notice" role="status" hidden>The details could not be loaded. Please refresh the page.</p>
     <noscript><p class="notice">This page needs JavaScript to show the details.</p></noscript>
 
     <section id="about">
+      <picture class="still">
+        <source media="(min-width: 60rem), (min-width: 37.5rem) and (min-aspect-ratio: 5/4)" srcset="stills/about-wide.webp">
+        <img src="stills/about.webp" alt="" loading="lazy">
+      </picture>
       <div class="card">
         <h2>About</h2>
         <div class="who">
@@ -49,6 +65,10 @@
     </section>
 
     <section id="projects">
+      <picture class="still">
+        <source media="(min-width: 60rem), (min-width: 37.5rem) and (min-aspect-ratio: 5/4)" srcset="stills/projects-wide.webp">
+        <img src="stills/projects.webp" alt="" loading="lazy">
+      </picture>
       <div class="card">
         <h2>Projects</h2>
         <div class="records" data-field="projects"></div>
@@ -56,6 +76,10 @@
     </section>
 
     <section id="experience">
+      <picture class="still">
+        <source media="(min-width: 60rem), (min-width: 37.5rem) and (min-aspect-ratio: 5/4)" srcset="stills/experience-wide.webp">
+        <img src="stills/experience.webp" alt="" loading="lazy">
+      </picture>
       <div class="card">
         <h2>Experience</h2>
         <div class="records" data-field="experience"></div>
@@ -63,6 +87,10 @@
     </section>
 
     <section id="online">
+      <picture class="still">
+        <source media="(min-width: 60rem), (min-width: 37.5rem) and (min-aspect-ratio: 5/4)" srcset="stills/online-wide.webp">
+        <img src="stills/online.webp" alt="" loading="lazy">
+      </picture>
       <div class="card">
         <h2>Websites</h2>
         <div class="records" data-field="digitalProjects"></div>
@@ -70,6 +98,10 @@
     </section>
 
     <section id="skills">
+      <picture class="still">
+        <source media="(min-width: 60rem), (min-width: 37.5rem) and (min-aspect-ratio: 5/4)" srcset="stills/skills-wide.webp">
+        <img src="stills/skills.webp" alt="" loading="lazy">
+      </picture>
       <div class="card">
         <h2>Skills</h2>
         <ul class="skills" data-field="skills"></ul>
@@ -95,6 +127,10 @@
     </section>
 
     <section id="contact">
+      <picture class="still">
+        <source media="(min-width: 60rem), (min-width: 37.5rem) and (min-aspect-ratio: 5/4)" srcset="stills/contact-wide.webp">
+        <img src="stills/contact.webp" alt="" loading="lazy">
+      </picture>
       <div class="card">
         <h2>Contact</h2>
         <ul class="contact" data-field="contact"></ul>

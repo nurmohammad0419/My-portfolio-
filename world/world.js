@@ -16,12 +16,12 @@ import {
   MathUtils,
   Mesh,
   MeshBasicMaterial,
-  MeshStandardMaterial,
+  MeshLambertMaterial,
+  MeshPhongMaterial,
   NeutralToneMapping,
   PCFShadowMap,
   PerspectiveCamera,
   PlaneGeometry,
-  PMREMGenerator,
   PointLight,
   Points,
   PointsMaterial,
@@ -34,7 +34,7 @@ import {
   mergeGeometries,
 } from "../vendor/three.min.js";
 import { C, V, box, collect, cyl, wheel } from "./kit.js";
-import { PLOTS, TAP, buildPlots, waterway } from "./plots.js";
+import { PLOTS, TAP, buildPlot, waterway } from "./plots.js";
 
 const { clamp, lerp } = MathUtils;
 const UP = V(0, 1, 0);
@@ -76,6 +76,9 @@ const STOPS = PLOTS.map(({ id, at }) => {
   };
 });
 
+/** Paint, plastic and water. Plain highlights instead of reflections keep it light on phones. */
+const glossy = (settings) => new MeshPhongMaterial({ shininess: 70, specular: "#5a5a5a", ...settings });
+
 /** A fixed, random-looking number from 0 to 1. */
 const scatter = (i, salt) => Math.abs(Math.sin(i * 12.9898 + salt * 78.233) * 43758.5453) % 1;
 
@@ -88,30 +91,7 @@ function picture(width, height, paint) {
   return texture;
 }
 
-/** Bright panels around the pipes, for them to mirror. */
-function reflections(renderer) {
-  const room = new Scene();
-  room.background = new Color("#8fb3b8");
-  const panels = [
-    [-5, 6, 5, 4, 4, 9],
-    [6, 4, 3, 2, 5, 4],
-    [0, 8, -2, 9, 4, 3],
-    [0, -6, 0, 12, 12, 0.5],
-  ];
-  for (const [x, y, z, width, height, glow] of panels) {
-    const color = new Color(glow, glow * 0.96, glow * 0.88);
-    const panel = new Mesh(new PlaneGeometry(width, height), new MeshBasicMaterial({ color, side: DoubleSide }));
-    panel.position.set(x, y, z);
-    panel.lookAt(0, 0, 0);
-    room.add(panel);
-  }
-  const generator = new PMREMGenerator(renderer);
-  const { texture } = generator.fromScene(room, 0.03);
-  generator.dispose();
-  return texture;
-}
-
-function addWaterway(scene, envMap) {
+function addWaterway(scene) {
   const flow = picture(512, 64, (ink) => {
     ink.fillStyle = "#16a3cf";
     ink.fillRect(0, 0, 512, 64);
@@ -124,7 +104,7 @@ function addWaterway(scene, envMap) {
   const { points, path } = waterway();
   const length = path.getLength();
   flow.repeat.set(length / 5, 1);
-  const water = new MeshStandardMaterial({ map: flow, roughness: 0.12, envMap, emissive: "#0c6f93" });
+  const water = glossy({ map: flow, emissive: "#0c6f93" });
   const pipe = new Mesh(new TubeGeometry(path, Math.round(length * 5), 0.23, 12), water);
 
   const rings = [];
@@ -139,7 +119,7 @@ function addWaterway(scene, envMap) {
       rings.push(new CylinderGeometry(0.33, 0.33, 0.16, 18).applyQuaternion(turn).translate(spot.x, spot.y, spot.z));
     }
   });
-  const collars = new Mesh(mergeGeometries(rings), new MeshStandardMaterial({ color: C.yellow, roughness: 0.3, envMap }));
+  const collars = new Mesh(mergeGeometries(rings), glossy({ color: C.yellow }));
   pipe.castShadow = collars.castShadow = true;
 
   const falling = flow.clone();
@@ -147,17 +127,15 @@ function addWaterway(scene, envMap) {
   falling.repeat.set(1, 0.6);
   const stream = new Mesh(
     new CylinderGeometry(0.2, 0.15, 1.9, 14, 1, true),
-    new MeshStandardMaterial({ map: falling, roughness: 0.1, emissive: "#3fb6d8", emissiveIntensity: 0.35 }),
+    glossy({ map: falling, emissive: "#3fb6d8", emissiveIntensity: 0.35 }),
   );
   const home = plotAt("contact");
   stream.position.copy(home).add(V(TAP.x, 1.31, TAP.z));
 
   const pool = new Mesh(
     new PlaneGeometry(4.75, 2.25, 38, 18).rotateX(-Math.PI / 2),
-    new MeshStandardMaterial({
+    glossy({
       color: "#2fb4cf",
-      roughness: 0.08,
-      envMap,
       transparent: true,
       opacity: 0.88,
       emissive: "#0a6d88",
@@ -170,7 +148,6 @@ function addWaterway(scene, envMap) {
 
   const surface = pool.geometry.attributes.position;
   return {
-    shiny: [water, collars.material, pool.material],
     move(time, night, poolInView) {
       flow.offset.x = -time * 0.32;
       falling.offset.x = time * 1.3;
@@ -226,7 +203,7 @@ function addPumpControls(scene, materials) {
     arc(42, 5.5, 7);
     ink.stroke();
   });
-  const dark = new MeshStandardMaterial({ color: C.ink, roughness: 0.4 });
+  const dark = glossy({ color: C.ink });
   const needles = [-1.02, 0.72].map((x) => {
     const gauge = new Group();
     const face = new Mesh(new CircleGeometry(0.31, 28), new MeshBasicMaterial({ map: dial }));
@@ -288,7 +265,7 @@ function addDesert(scene) {
     spots.setY(i, (1 - Math.hypot(ridge, 0.16)) * 9 + Math.sin(z * 0.07 + x * 0.02) * 3);
   }
   shape.computeVertexNormals();
-  const dunes = new Mesh(shape, new MeshStandardMaterial({ color: "#e9b87c", roughness: 1 }));
+  const dunes = new Mesh(shape, new MeshLambertMaterial({ color: "#e9b87c" }));
   dunes.position.set(0, -50, -70);
 
   const sky = [];
@@ -326,7 +303,14 @@ function makeTags(sections) {
   });
 }
 
-export function startWorld(profile) {
+const pause = () => new Promise((resolve) => setTimeout(resolve));
+
+/**
+ * Builds the world and shows it. Throws if the device has no WebGL.
+ * report is told in a few words how it goes, now and later.
+ */
+export async function startWorld(profile, report) {
+  const small = Math.min(innerWidth, innerHeight) < 700;
   const canvas = document.createElement("canvas");
   canvas.className = "world";
   canvas.setAttribute("aria-hidden", "true");
@@ -340,30 +324,31 @@ export function startWorld(profile) {
   const scene = new Scene();
   scene.fog = new Fog("#fff", 60, 200);
   const camera = new PerspectiveCamera(30, 1, 1, 400);
-  const envMap = reflections(renderer);
   const materials = {
-    matte: new MeshStandardMaterial({ vertexColors: true, roughness: 0.9, side: DoubleSide, shadowSide: DoubleSide }),
-    gloss: new MeshStandardMaterial({ vertexColors: true, roughness: 0.28, envMap }),
+    matte: new MeshLambertMaterial({ vertexColors: true, side: DoubleSide, shadowSide: DoubleSide }),
+    gloss: glossy({ vertexColors: true }),
     glow: new MeshBasicMaterial({ vertexColors: true, toneMapped: false }),
   };
-  const { shapes, signs } = buildPlots(profile);
-  for (const [name, shape] of Object.entries(shapes)) {
-    const mesh = new Mesh(shape, materials[name]);
-    mesh.castShadow = mesh.receiveShadow = name !== "glow";
-    scene.add(mesh);
+  for (const plot of PLOTS) {
+    const { shapes, signs } = buildPlot(plot, profile);
+    for (const [name, shape] of Object.entries(shapes)) {
+      const mesh = new Mesh(shape, materials[name]);
+      mesh.castShadow = mesh.receiveShadow = name !== "glow";
+      scene.add(mesh);
+    }
+    addSigns(scene, signs);
+    await pause(); // Between blocks the page can scroll and answer taps
   }
-  addSigns(scene, signs);
-  const waterworks = addWaterway(scene, envMap);
+  const waterworks = addWaterway(scene);
   const turnCrane = addCrane(scene, materials);
   const movePumps = addPumpControls(scene, materials);
   const stars = addDesert(scene);
-  const shiny = [materials.gloss, ...waterworks.shiny];
 
   const skylight = new HemisphereLight("#dff3ff", "#d79a62");
   const sun = new DirectionalLight();
   sun.position.set(-27, 30, 17);
   sun.castShadow = true;
-  sun.shadow.mapSize.set(2048, 2048);
+  sun.shadow.mapSize.setScalar(small ? 1024 : 2048);
   Object.assign(sun.shadow.camera, { left: -24, right: 24, top: 30, bottom: -30, near: 1, far: 100 });
   sun.shadow.bias = -0.0008;
   sun.shadow.normalBias = 0.03;
@@ -383,7 +368,7 @@ export function startWorld(profile) {
 
   function measure() {
     const [newWidth, newHeight] = [canvas.clientWidth, canvas.clientHeight];
-    if (!sharpness) sharpness = Math.min(devicePixelRatio, newWidth < 700 ? 1.75 : 1.5);
+    if (!sharpness) sharpness = Math.min(devicePixelRatio, 1.5);
     if (newWidth !== width || newHeight !== height) {
       [width, height] = [newWidth, newHeight];
       renderer.setPixelRatio(sharpness);
@@ -445,7 +430,6 @@ export function startWorld(profile) {
     sun.intensity = between("sunlight");
     skylight.intensity = between("skylight");
     const night = index === STOPS.length - 2 ? part : 0;
-    for (const material of shiny) material.envMapIntensity = 0.75 - night * 0.5;
     materials.glow.color.setScalar(0.8 + night * 0.5);
     lamp.intensity = night * 95;
     stars.material.opacity = night;
@@ -472,33 +456,58 @@ export function startWorld(profile) {
 
   document.body.prepend(canvas);
   measure();
+  await renderer.compileAsync(scene, camera);
+  report("3D built");
+  draw(0);
+  const page = document.documentElement.classList;
+  page.add("world-on");
+  report("3D running");
   new ResizeObserver(measure).observe(document.body);
   addEventListener("resize", measure);
 
-  let time = 0;
-  let previous = 0;
-  let slow = 0;
-  let stopped = false;
-  canvas.addEventListener("webglcontextlost", () => {
-    stopped = true;
-    canvas.hidden = true;
+  let running = true;
+  function stop(reason) {
+    running = false;
+    page.remove("world-on"); // The pictures come back
     for (const { link } of tags) link.hidden = true;
-    document.documentElement.classList.remove("has-world");
+    report(reason);
+  }
+  canvas.addEventListener("webglcontextlost", () => stop("stopped, the browser took the graphics memory back"));
+  canvas.addEventListener("webglcontextrestored", () => {
+    renderer.shadowMap.needsUpdate = true;
+    running = true;
+    page.add("world-on");
+    requestAnimationFrame(tick);
+    report("3D running again");
   });
-  requestAnimationFrame(function tick(now) {
-    if (stopped) return;
+
+  let time = 0;
+  let previous = performance.now();
+  let drawnAt = 0;
+  let drawnScroll = 0;
+  let slow = 0;
+  function tick(now) {
+    if (!running) return;
     const passed = now - previous;
     previous = now;
     if (!calm.matches) time += Math.min(passed / 1000, 0.05);
-    // A device that cannot keep up gets a slightly softer picture instead of a jerky one.
+    // A device that cannot keep up gets a softer picture, and in the end the still ones.
     // Phones in Low Power Mode draw 30 pictures a second, which is fine as it is.
-    slow = passed > 40 && passed < 250 ? slow + 1 : Math.max(0, slow - 1);
-    if (slow > 40 && sharpness > 1) {
-      sharpness = Math.max(1, sharpness - 0.25);
-      renderer.setPixelRatio(sharpness);
+    slow = passed > 40 && passed < 1000 ? slow + 1 : Math.max(0, slow - 1);
+    if (slow > 30) {
       slow = 0;
+      if (sharpness > 0.75) {
+        sharpness = Math.max(0.75, sharpness - 0.25);
+        renderer.setPixelRatio(sharpness);
+      } else if (passed > 90) return stop("stopped, too slow on this device");
     }
-    draw(time);
+    // While the page stands still, 30 pictures a second are enough and keep a phone cool
+    if (scrollY !== drawnScroll || now - drawnAt > 30) {
+      drawnAt = now;
+      drawnScroll = scrollY;
+      draw(time);
+    }
     requestAnimationFrame(tick);
-  });
+  }
+  requestAnimationFrame(tick);
 }

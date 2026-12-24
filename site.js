@@ -76,6 +76,7 @@ function digitalRecord({ name, url, description, languages = [], links = [] }) {
 function photo(profile) {
   if (!has(profile.photo)) return null;
   const image = element("img");
+  image.loading = "lazy";
   image.src = local(profile.photo);
   image.alt = has(profile.name) ? `Portrait of ${profile.name}` : "";
   return image;
@@ -118,32 +119,45 @@ function render(profile) {
   ]);
 }
 
-// The sections leave room for the 3D world. Without WebGL they close up to a plain page.
-const page = document.documentElement.classList;
-if (document.createElement("canvas").getContext("webgl2")) page.add("has-world");
+const started = [];
+const mark = (step) => started.push(`${step}: ${(performance.now() / 1000).toFixed(1)} s`);
+
+/** Opened with ?check, the page says how the 3D did on this device. */
+function showCheck(result) {
+  if (!new URLSearchParams(location.search).has("check")) return;
+  const size = `${innerWidth} x ${innerHeight}, ${devicePixelRatio}x`;
+  document.querySelector(".check")?.remove();
+  document.body.append(element("pre", [`3D: ${result}`, ...started, size, navigator.userAgent].join("\n"), "check"));
+}
+
+async function start3D(profile) {
+  try {
+    const { startWorld } = await import("./world/world.js");
+    mark("3D files");
+    // The signs in the 3D world are painted with this font
+    await document.fonts.load('800 40px "Anek Bangla"').catch(() => {});
+    await startWorld(profile, (state) => {
+      mark(state);
+      showCheck(state);
+    });
+  } catch (error) {
+    console.warn("No 3D world, so the pictures stay", error);
+    showCheck(`failed, ${error}`);
+  }
+}
 
 fetch(local(PROFILE))
   .then((response) => {
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     return response.json();
   })
-  .then(async (profile) => {
+  .then((profile) => {
     render(profile);
-    if (!page.contains("has-world")) return;
-    try {
-      const [{ startWorld }] = await Promise.all([
-        import("./world/world.js"),
-        document.fonts.load('800 40px "Anek Bangla"').catch(() => {}), // The signs are painted with it
-      ]);
-      startWorld(profile);
-    } catch (error) {
-      console.warn("No 3D world", error);
-      page.remove("has-world");
-    }
+    mark("text");
+    start3D(profile);
   })
   .catch((error) => {
     console.error(`Could not load ${PROFILE}`, error);
-    page.remove("has-world");
     for (const section of document.querySelectorAll("main > section")) section.hidden = true;
     document.getElementById("notice").hidden = false;
   });
