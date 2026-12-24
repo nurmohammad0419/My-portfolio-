@@ -1,5 +1,5 @@
 {
-  "_note": "এই ফাইল থেকে সাইট ও এজেন্ট তথ্য পড়বে। যে মান \"TODO:\" দিয়ে শুরু, সেটি এখনো পাওয়া যায়নি; সাইটে দেখাবেন না। রিপোজিটরিটি পাবলিক, তাই বাসার ঠিকানা, ফোন নম্বর, পাসওয়ার্ড বা API key এখানে রাখবেন না।",
+  "_note": "এই ফাইল থেকে সাইট ও এজেন্ট তথ্য পড়বে। যে মান \"TODO:\" দিয়ে শুরু, সেটি এখনো পাওয়া যায়নি; সাইটে দেখাবেন না। রিপোজিটরিটি পাবলিক, তাই বাসার ঠিকানা, পাসওয়ার্ড বা API key এখানে রাখবেন না। শুধু contact.whatsapp নম্বরটি প্রকাশের অনুমতি আছে।",
   "site": {
     "language": "en",
     "languages": [
@@ -13,6 +13,7 @@
   "location": "Riyadh, Saudi Arabia",
   "intro": "Results-driven Plumbing Supervisor with 9+ years of MEP and plumbing experience in Saudi Arabia on giga-projects including the NEOM Green Hydrogen Project (Air Products / L&T), Red Sea Global and King Abdullah Financial District (KAFD), as well as royal palaces, hospitals and hotels. Experienced in supervising plumbing systems, water supply, drainage, sewage, HDPE firefighting and irrigation networks from installation through pressure testing, inspection and handover. Strong in manpower planning, shop drawing reading, QA/QC coordination and HSE compliance, delivering work safely, on schedule and to specification.",
   "photo": "content/photo.webp",
+  "cv": "content/Nur-Mohammad-CV.pdf",
   "skills": [
     "Plumbing & Site Supervision",
     "Manpower Planning & Crew Leadership",
@@ -123,7 +124,8 @@
       "organization": "National Alliance for Contracting Co.",
       "start": "2026-06",
       "end": "present",
-      "description": "Main contractor: Larsen & Toubro Saudi Arabia LLC. Client: Air Products."
+      "description": "Main contractor: Larsen & Toubro Saudi Arabia LLC. Client: Air Products.",
+      "photos": []
     },
     {
       "name": "NEOM Green Hydrogen Plant",
@@ -131,7 +133,8 @@
       "organization": "Larsen & Toubro (L&T)",
       "start": "2025-11",
       "end": "2026-05",
-      "description": "Client: Air Products."
+      "description": "Client: Air Products.",
+      "photos": []
     },
     {
       "name": "Red Sea Global – Shura Island",
@@ -139,7 +142,8 @@
       "organization": "First Fix",
       "start": "2023-11",
       "end": "2025-10",
-      "description": "Installed HDPE firefighting and irrigation pipelines with fire hydrants, wash-outs, air valves, flow meters and gate valves."
+      "description": "Installed HDPE firefighting and irrigation pipelines with fire hydrants, wash-outs, air valves, flow meters and gate valves.",
+      "photos": []
     },
     {
       "name": "King Abdullah Financial District (KAFD)",
@@ -147,7 +151,8 @@
       "organization": "First Fix",
       "start": "2023-06",
       "end": "2023-11",
-      "description": "Installed fire gate valves for pendent sprinklers, new chilled water routes for AHUs/FCUs, valve packages and upgraded heat exchangers."
+      "description": "Installed fire gate valves for pendent sprinklers, new chilled water routes for AHUs/FCUs, valve packages and upgraded heat exchangers.",
+      "photos": []
     },
     {
       "name": "Al Salam Royal Palace Island 1 & 2",
@@ -155,7 +160,8 @@
       "organization": "First Fix",
       "start": "2022-11",
       "end": "2023-06",
-      "description": "Installed water supply and return lines, cooling towers with chillers and the chiller pump room."
+      "description": "Installed water supply and return lines, cooling towers with chillers and the chiller pump room.",
+      "photos": []
     },
     {
       "name": "Ad Diriyah Royal Palace",
@@ -163,7 +169,8 @@
       "organization": "First Fix",
       "start": "2022-08",
       "end": "2022-11",
-      "description": "Installed drainage and water supply pipes, roof drains, sanitary fixtures and grease interceptors."
+      "description": "Installed drainage and water supply pipes, roof drains, sanitary fixtures and grease interceptors.",
+      "photos": []
     },
     {
       "name": "Prince Badar Villa",
@@ -171,7 +178,8 @@
       "organization": "First Fix",
       "start": "2022-03",
       "end": "2022-08",
-      "description": "Installed drainage and water supply pipes, roof drains, sanitary fixtures and grease interceptors."
+      "description": "Installed drainage and water supply pipes, roof drains, sanitary fixtures and grease interceptors.",
+      "photos": []
     },
     {
       "name": "MOI SFMC – Dhahban",
@@ -179,7 +187,8 @@
       "organization": "ABV Rock Group Ltd",
       "start": "2018-06",
       "end": "2022-03",
-      "description": "Hospital, residential, villas and utilities buildings."
+      "description": "Hospital, residential, villas and utilities buildings.",
+      "photos": []
     },
     {
       "name": "Radisson Blu Hotel – Diplomatic Quarter",
@@ -187,7 +196,8 @@
       "organization": "Moassasa Hamid Abdur Rahman",
       "start": "2017-09",
       "end": "2018-06",
-      "description": "Installed firefighting pipes, sprinklers, chilled water valve packages and FCUs."
+      "description": "Installed firefighting pipes, sprinklers, chilled water valve packages and FCUs.",
+      "photos": []
     },
     {
       "name": "King Khalid University – Khamis Mushait",
@@ -195,11 +205,13 @@
       "organization": "Moassasa Hamid Abdur Rahman",
       "start": "2017-02",
       "end": "2017-09",
-      "description": "Installed and tested firefighting pipes and sprinklers; installed chilled water valve packages, FCUs and AHUs."
+      "description": "Installed and tested firefighting pipes and sprinklers; installed chilled water valve packages, FCUs and AHUs.",
+      "photos": []
     }
   ],
   "contact": {
-    "email": "nurmohammad0419@gmail.com",
+    "email": "nurmohammadabdu@gmail.com",
+    "whatsapp": "+966500201667",
     "links": [
       {
         "label": "LinkedIn",
