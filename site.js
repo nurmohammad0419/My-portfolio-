@@ -1,7 +1,12 @@
 // Fills the page from content/profile.json. Empty values and values that still
 // start with "TODO:" are left out, along with any block that ends up empty.
 
-// Paths are relative to this file, because the published site keeps each version in a folder
+// When the site is published, .github/prerender runs this file once and saves the filled
+// page, so that search engines can read it. In the browser it fills the page again.
+
+// The details sit next to this file, because the published site keeps each version in a
+// folder. Pictures and the CV use their address outside that folder, which stays the same
+// from one version to the next, so that search engines can keep it.
 const SCRIPT = document.currentScript.src;
 const local = (path) => new URL(path, SCRIPT).href;
 const PROFILE = "content/profile.json";
@@ -77,7 +82,7 @@ function record(title, item) {
 function view({ src, caption }) {
   const viewer = document.querySelector(".viewer");
   const image = viewer.querySelector("img");
-  image.src = local(src);
+  image.src = src;
   image.alt = caption;
   viewer.querySelector("p").textContent = caption;
   viewer.showModal();
@@ -85,7 +90,7 @@ function view({ src, caption }) {
 
 function photoButton(src, caption, tag = "") {
   const image = element("img");
-  image.src = local(src);
+  image.src = src;
   image.alt = caption;
   image.loading = "lazy";
   const button = element("button", [image, tag && element("span", tag)], "photo-button");
@@ -152,18 +157,13 @@ function messageForm(email) {
 function photo(profile) {
   if (!has(profile.photo)) return null;
   const image = element("img");
-  image.src = local(profile.photo);
+  image.src = profile.photo;
   image.alt = has(profile.name) ? `Portrait of ${profile.name}` : "";
   return image;
 }
 
 function render(profile) {
-  if (has(profile.name)) {
-    fill("name", profile.name);
-    document.title = joined([profile.name, profile.profession], " | ");
-    document.querySelector('meta[name="description"]').content =
-      `${joined([profile.name, profile.profession], ", ")}: projects, experience, skills and contact.`;
-  }
+  if (has(profile.name)) fill("name", profile.name);
   fill("profession", joined([profile.profession, profile.tagline], ", "));
   fill("place", joined([profile.location], ""));
   fill("intro", introduction(profile.intro));
@@ -192,7 +192,7 @@ function render(profile) {
   const cv = document.querySelector('[data-field="cv"]');
   cv.hidden = !has(profile.cv);
   if (has(profile.cv)) {
-    cv.href = local(profile.cv);
+    cv.href = profile.cv;
     cv.download = profile.cv.split("/").pop();
   }
 
@@ -217,6 +217,8 @@ fetch(local(PROFILE))
   })
   .catch((error) => {
     console.error(`Could not load ${PROFILE}`, error);
+    // The published page already holds the details
+    if (document.querySelector('[data-field="projects"]').children.length > 0) return;
     for (const section of document.querySelectorAll("main > section")) section.hidden = true;
     document.getElementById("notice").hidden = false;
   });

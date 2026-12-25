@@ -23,6 +23,10 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
       - name: Collect site files
         id: site
         run: |
@@ -34,6 +38,10 @@ jobs:
           mkdir _site
           git archive HEAD | tar -x -C _site --exclude='.*' --exclude='*.md' --exclude='agents'
 
+          # Search engines read the details best when they are already in the page
+          npm ci --prefix .github/prerender --ignore-scripts
+          node .github/prerender/prerender.mjs _site
+
           # Browsers keep files for ten minutes, and an old script next to a new page
           # breaks it. So each version gets a folder of its own, and index.html points there.
           # The copies outside the folder serve pages that a browser still has open or kept.
@@ -41,7 +49,7 @@ jobs:
           cp -r _site "$RUNNER_TEMP/$version"
           mv "$RUNNER_TEMP/$version" "_site/$version"
           rm "_site/$version/index.html"
-          files="styles\.css|site\.js|motion\.js|content/|fonts/|scenery/"
+          files="styles\.css|site\.js|motion\.js|content/profile\.json|fonts/|scenery/"
           sed -i -E "s#(href|src)=\"($files)#\1=\"$version/\2#" _site/index.html
           grep -q "src=\"$version/site.js\"" _site/index.html
           echo "ready=true" >> "$GITHUB_OUTPUT"

@@ -1,0 +1,8 @@
+{
+  "private": true,
+  "description": "Writes the profile details into the published page. Not part of the site.",
+  "type": "module",
+  "dependencies": {
+    "jsdom": "^31.3.0"
+  }
+}

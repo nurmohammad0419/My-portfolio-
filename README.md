@@ -9,3 +9,4 @@
   - আগে ও পরে: `{ "before": "content/photos/kafd-before.webp", "after": "content/photos/kafd-after.webp", "caption": "Valve room" }`
 - সার্টিফিকেট বা লাইসেন্সের ছবি: `licenses` বা `education`-এর এন্ট্রিতে `"image": "content/photos/licence.webp"` যোগ করুন। লাইসেন্স হবে `{ "name": "…", "image": "…" }`। আইডি নম্বর আগে ঢেকে নিন।
 - রিপোজিটরিটি পাবলিক। বাসার ঠিকানা, পাসওয়ার্ড বা আসল CV এখানে রাখবেন না।
+- Google-এর জন্য: সাইট প্রকাশের সময় `.github/prerender` সব তথ্য পেজের ভেতরে লিখে দেয়। পেজের শিরোনাম ও বর্ণনা `index.html`-এ আছে; নাম বা পেশা বদলালে সেখানেও বদলান।
