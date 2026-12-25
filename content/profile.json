@@ -152,7 +152,16 @@
       "start": "2023-06",
       "end": "2023-11",
       "description": "Installed fire gate valves for pendent sprinklers, new chilled water routes for AHUs/FCUs, valve packages and upgraded heat exchangers.",
-      "photos": []
+      "photos": [
+        {"src": "content/photos/kafd-1.webp", "caption": "Differential pressure control valve"},
+        {"src": "content/photos/kafd-2.webp", "caption": "Dry pipe valve with air compressor and gauges"},
+        {"src": "content/photos/kafd-3.webp", "caption": "Dry pipe valve, close view"},
+        {"src": "content/photos/kafd-4.webp", "caption": "Insulated chilled water pipes"},
+        {"src": "content/photos/kafd-5.webp", "caption": "Fire fighting valve assembly"},
+        {"src": "content/photos/kafd-6.webp", "caption": "Fire fighting pipe with valve"},
+        {"src": "content/photos/kafd-7.webp", "caption": "Overhead pipework during installation"},
+        {"src": "content/photos/kafd-8.webp", "caption": "On site"}
+      ]
     },
     {
       "name": "Al Salam Royal Palace Island 1 & 2",
