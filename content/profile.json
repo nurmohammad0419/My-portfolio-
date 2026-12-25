@@ -252,7 +252,17 @@
       "start": "2018-06",
       "end": "2022-03",
       "description": "Hospital, residential, villas and utilities buildings.",
-      "photos": []
+      "photos": [
+        {"src": "content/photos/sfmc-1.webp", "caption": "Drainage pipework under the slab"},
+        {"src": "content/photos/sfmc-2.webp", "caption": "Installing drainage pipes inside the foundation steel"},
+        {"src": "content/photos/sfmc-3.webp", "caption": "Drainage connections in the foundation"},
+        {"src": "content/photos/sfmc-4.webp", "caption": "Pipe sleeves before concreting"},
+        {"src": "content/photos/sfmc-5.webp", "caption": "Joining underground pipes"},
+        {"src": "content/photos/sfmc-6.webp", "caption": "Underground pipe runs in the trench"},
+        {"src": "content/photos/sfmc-7.webp", "caption": "Underground drainage pipes and risers"},
+        {"src": "content/photos/sfmc-8.webp", "caption": "Underground pipework across the site"},
+        {"src": "content/photos/sfmc-9.webp", "caption": "Concealed cistern installation"}
+      ]
     },
     {
       "name": "Radisson Blu Hotel – Diplomatic Quarter",
