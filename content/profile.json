@@ -265,11 +265,25 @@
       ]
     },
     {
-      "name": "Radisson Blu Hotel – Diplomatic Quarter",
-      "location": "Riyadh",
+      "name": "King Khalid University – Khamis Mushait",
+      "location": "Abha",
       "organization": "Moassasa Hamid Abdur Rahman",
       "start": "2017-09",
       "end": "2018-06",
+      "description": "Installed and tested firefighting pipes and sprinklers; installed chilled water valve packages, FCUs and AHUs.",
+      "photos": [
+        {"src": "content/photos/khalid-1.webp", "caption": "Pressure testing with an engine-driven pump"},
+        {"src": "content/photos/khalid-2.webp", "caption": "Gate valves on the pipe risers"},
+        {"src": "content/photos/khalid-3.webp", "caption": "Valves and pipe connections in the plant room"},
+        {"src": "content/photos/khalid-4.webp", "caption": "On site, during a pressure test"}
+      ]
+    },
+    {
+      "name": "Radisson Blu Hotel – Diplomatic Quarter",
+      "location": "Riyadh",
+      "organization": "Moassasa Hamid Abdur Rahman",
+      "start": "2017-02",
+      "end": "2017-09",
       "description": "Installed firefighting pipes, sprinklers, chilled water valve packages and FCUs.",
       "photos": [
         {"src": "content/photos/radisson-1.webp", "caption": "Fan coil unit with chilled water valves"},
@@ -277,20 +291,6 @@
         {"src": "content/photos/radisson-3.webp", "caption": "Ceiling pipework and ducts in a hall"},
         {"src": "content/photos/radisson-4.webp", "caption": "Pipes ready for installation on the roof"},
         {"src": "content/photos/radisson-5.webp", "caption": "On site"}
-      ]
-    },
-    {
-      "name": "King Khalid University – Khamis Mushait",
-      "location": "Abha",
-      "organization": "Moassasa Hamid Abdur Rahman",
-      "start": "2017-02",
-      "end": "2017-09",
-      "description": "Installed and tested firefighting pipes and sprinklers; installed chilled water valve packages, FCUs and AHUs.",
-      "photos": [
-        {"src": "content/photos/khalid-1.webp", "caption": "Pressure testing with an engine-driven pump"},
-        {"src": "content/photos/khalid-2.webp", "caption": "Gate valves on the pipe risers"},
-        {"src": "content/photos/khalid-3.webp", "caption": "Valves and pipe connections in the plant room"},
-        {"src": "content/photos/khalid-4.webp", "caption": "On site, during a pressure test"}
       ]
     }
   ],
