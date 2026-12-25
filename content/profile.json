@@ -261,7 +261,13 @@
       "start": "2017-09",
       "end": "2018-06",
       "description": "Installed firefighting pipes, sprinklers, chilled water valve packages and FCUs.",
-      "photos": []
+      "photos": [
+        {"src": "content/photos/radisson-1.webp", "caption": "Fan coil unit with chilled water valves"},
+        {"src": "content/photos/radisson-2.webp", "caption": "Air-cooled chiller on the roof"},
+        {"src": "content/photos/radisson-3.webp", "caption": "Ceiling pipework and ducts in a hall"},
+        {"src": "content/photos/radisson-4.webp", "caption": "Pipes ready for installation on the roof"},
+        {"src": "content/photos/radisson-5.webp", "caption": "On site"}
+      ]
     },
     {
       "name": "King Khalid University – Khamis Mushait",
