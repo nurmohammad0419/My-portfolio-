@@ -125,7 +125,24 @@
       "start": "2026-06",
       "end": "present",
       "description": "Main contractor: Larsen & Toubro Saudi Arabia LLC. Client: Air Products.",
-      "photos": []
+      "photos": [
+        {"src": "content/photos/wind-1.webp", "caption": "Rooftop booster pumps and control panel"},
+        {"src": "content/photos/wind-2.webp", "caption": "Rooftop pumps and pipework"},
+        {"src": "content/photos/wind-3.webp", "caption": "Water tank, pump and pressure vessel"},
+        {"src": "content/photos/wind-4.webp", "caption": "Pressure vessel and rooftop pipework"},
+        {"src": "content/photos/wind-5.webp", "caption": "Installing the pump and pressure vessel"},
+        {"src": "content/photos/wind-6.webp", "caption": "Solar water heater and water tank"},
+        {"src": "content/photos/wind-7.webp", "caption": "Work at a drainage manhole"},
+        {"src": "content/photos/wind-8.webp", "caption": "Installing underground drainage pipes"},
+        {"src": "content/photos/wind-9.webp", "caption": "Drainage manholes and pipes"},
+        {"src": "content/photos/wind-10.webp", "caption": "Pipework above the ceiling"},
+        {"src": "content/photos/wind-11.webp", "caption": "Pipe runs along the corridor ceiling"},
+        {"src": "content/photos/wind-12.webp", "caption": "Roof side outlet drain"},
+        {"src": "content/photos/wind-13.webp", "caption": "Eye wash station with hose"},
+        {"src": "content/photos/wind-14.webp", "caption": "Wall-mounted water heater"},
+        {"src": "content/photos/wind-15.webp", "caption": "Wind turbines at the site"},
+        {"src": "content/photos/wind-16.webp", "caption": "On site"}
+      ]
     },
     {
       "name": "NEOM Green Hydrogen Plant",
