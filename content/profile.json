@@ -276,7 +276,12 @@
       "start": "2017-02",
       "end": "2017-09",
       "description": "Installed and tested firefighting pipes and sprinklers; installed chilled water valve packages, FCUs and AHUs.",
-      "photos": []
+      "photos": [
+        {"src": "content/photos/khalid-1.webp", "caption": "Pressure testing with an engine-driven pump"},
+        {"src": "content/photos/khalid-2.webp", "caption": "Gate valves on the pipe risers"},
+        {"src": "content/photos/khalid-3.webp", "caption": "Valves and pipe connections in the plant room"},
+        {"src": "content/photos/khalid-4.webp", "caption": "On site, during a pressure test"}
+      ]
     }
   ],
   "contact": {
