@@ -143,7 +143,20 @@
       "start": "2023-11",
       "end": "2025-10",
       "description": "Installed HDPE firefighting and irrigation pipelines with fire hydrants, wash-outs, air valves, flow meters and gate valves.",
-      "photos": []
+      "photos": [
+        {"src": "content/photos/shura-1.webp", "caption": "Lowering a large pipe into the trench"},
+        {"src": "content/photos/shura-2.webp", "caption": "Fire pump room"},
+        {"src": "content/photos/shura-3.webp", "caption": "Fire pump room, wide view"},
+        {"src": "content/photos/shura-4.webp", "caption": "Jockey pump controller"},
+        {"src": "content/photos/shura-5.webp", "caption": "Pipework under the bridge"},
+        {"src": "content/photos/shura-6.webp", "caption": "Fixing pipes under the bridge"},
+        {"src": "content/photos/shura-7.webp", "caption": "Laying pipes in the trench"},
+        {"src": "content/photos/shura-8.webp", "caption": "Pipeline in the trench, filling hose connected"},
+        {"src": "content/photos/shura-9.webp", "caption": "Pressure testing"},
+        {"src": "content/photos/shura-10.webp", "caption": "Work along the waterfront"},
+        {"src": "content/photos/shura-11.webp", "caption": "View of the site"},
+        {"src": "content/photos/shura-12.webp", "caption": "On site"}
+      ]
     },
     {
       "name": "King Abdullah Financial District (KAFD)",
@@ -160,6 +173,7 @@
         {"src": "content/photos/kafd-5.webp", "caption": "Fire fighting valve assembly"},
         {"src": "content/photos/kafd-6.webp", "caption": "Fire fighting pipe with valve"},
         {"src": "content/photos/kafd-7.webp", "caption": "Overhead pipework during installation"},
+        {"src": "content/photos/kafd-9.webp", "caption": "The site team"},
         {"src": "content/photos/kafd-8.webp", "caption": "On site"}
       ]
     },
