@@ -134,7 +134,21 @@
       "start": "2025-11",
       "end": "2026-05",
       "description": "Client: Air Products.",
-      "photos": []
+      "photos": [
+        {"src": "content/photos/duba-1.webp", "caption": "Transfer pump with pressure gauge and control panel"},
+        {"src": "content/photos/duba-2.webp", "caption": "Transfer pump suction line"},
+        {"src": "content/photos/duba-3.webp", "caption": "Transfer pump during installation"},
+        {"src": "content/photos/duba-4.webp", "caption": "Pump control panel"},
+        {"src": "content/photos/duba-5.webp", "caption": "Rooftop water tank and pipework"},
+        {"src": "content/photos/duba-6.webp", "caption": "Battery room eye wash station"},
+        {"src": "content/photos/duba-7.webp", "caption": "Installing an eye wash station"},
+        {"src": "content/photos/duba-8.webp", "caption": "Eye wash station with hose"},
+        {"src": "content/photos/duba-9.webp", "caption": "Roof drain"},
+        {"src": "content/photos/duba-10.webp", "caption": "Side outlet drain"},
+        {"src": "content/photos/duba-11.webp", "caption": "Side outlet drain, close view"},
+        {"src": "content/photos/duba-12.webp", "caption": "Pipe threading machine"},
+        {"src": "content/photos/duba-13.webp", "caption": "Working at height from a boom lift"}
+      ]
     },
     {
       "name": "Red Sea Global – Shura Island",
