@@ -15,14 +15,14 @@
   <meta property="og:image" content="https://nurmohammad0419.github.io/My-portfolio-/content/share.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Portrait of Nur Mohammad, Plumbing Supervisor, in front of mountains and a lake">
+  <meta property="og:image:alt" content="Portrait of Nur Mohammad, Plumbing Supervisor, with a map of the projects in Saudi Arabia">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="styles.css">
   <script src="site.js" defer></script>
   <link rel="preload" href="content/profile.json" as="fetch" crossorigin>
-  <link rel="preload" href="content/photo.webp" as="image">
-  <link rel="preload" href="fonts/anek-bangla-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="content/hero.webp" as="image">
+  <link rel="preload" href="fonts/overpass-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="modulepreload" href="motion.js">
 </head>
 <body>
@@ -30,79 +30,53 @@
        Missing values and values that start with "TODO:" are left out. -->
   <a class="skip" href="#main">Skip to content</a>
 
-  <!-- The landscapes behind the page. motion.js shows the one that a section names
-       in data-view. They are plain pictures moved by CSS, never WebGL, which some
-       phones refuse to start. -->
-  <div class="scenery" aria-hidden="true">
-    <div class="view mountains shown">
-      <img class="far" src="scenery/mountains-far.svg" alt="" width="1600" height="800">
-      <img class="near" src="scenery/mountains-near.svg" alt="" width="1600" height="800">
-    </div>
-    <div class="view valley">
-      <img class="far" loading="lazy" src="scenery/valley-far.svg" alt="" width="1600" height="800">
-      <img class="near" loading="lazy" src="scenery/valley-near.svg" alt="" width="1600" height="800">
-    </div>
-    <div class="view oasis">
-      <img class="far" loading="lazy" src="scenery/oasis-far.svg" alt="" width="1600" height="800">
-      <img class="near" loading="lazy" src="scenery/oasis-near.svg" alt="" width="1600" height="800">
-    </div>
-    <div class="view sea">
-      <img class="far" loading="lazy" src="scenery/sea-far.svg" alt="" width="1600" height="800">
-      <img class="near" loading="lazy" src="scenery/sea-near.svg" alt="" width="1600" height="800">
-    </div>
-    <i class="cloud"></i><i class="cloud"></i><i class="cloud"></i>
-    <div class="birds">
-      <svg viewBox="0 0 60 24"><path class="wing" d="M30 14C24 4 12 2 2 8C14 7 22 10 30 18z"/><path class="wing" d="M30 14C36 4 48 2 58 8C46 7 38 10 30 18z"/></svg>
-      <svg viewBox="0 0 60 24"><path class="wing" d="M30 14C24 4 12 2 2 8C14 7 22 10 30 18z"/><path class="wing" d="M30 14C36 4 48 2 58 8C46 7 38 10 30 18z"/></svg>
-      <svg viewBox="0 0 60 24"><path class="wing" d="M30 14C24 4 12 2 2 8C14 7 22 10 30 18z"/><path class="wing" d="M30 14C36 4 48 2 58 8C46 7 38 10 30 18z"/></svg>
-    </div>
-    <i class="leaf"></i><i class="leaf"></i><i class="leaf"></i><i class="leaf"></i><i class="leaf"></i><i class="leaf"></i><i class="leaf"></i>
-  </div>
-
-  <nav aria-label="Main">
-    <a href="#projects">Projects</a>
-    <a href="#experience">Experience</a>
-    <a href="#online">Websites</a>
-    <a href="#skills">Skills</a>
-    <a href="#contact">Contact</a>
-  </nav>
-
   <main id="main">
-    <header class="intro" data-view="mountains">
-      <div class="stage">
-        <div class="id-card">
-          <div class="photo" data-field="photo" hidden></div>
-          <h1 data-field="name">Nur Mohammad</h1>
-          <p class="profession" data-field="profession"></p>
-          <p class="place" data-field="place"></p>
-          <div class="buttons">
-            <a class="button" href="#contact">Get in touch</a>
-            <a class="button light" data-field="cv" hidden>Download CV</a>
-          </div>
+    <header class="intro">
+      <div class="work-photo" data-field="workPhoto" hidden></div>
+      <div class="who">
+        <h1 data-field="name">Nur Mohammad</h1>
+        <p class="profession" data-field="profession"></p>
+        <p class="place" data-field="place"></p>
+        <div class="buttons">
+          <a class="button" href="#contact">Get in touch</a>
+          <a class="button light" data-field="cv" hidden>Download CV</a>
         </div>
       </div>
-      <div class="about" data-field="intro"></div>
+      <nav aria-label="Main">
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#online">Websites</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
     </header>
 
     <p class="notice" id="notice" role="status" hidden>The details could not be loaded. Please refresh the page.</p>
     <noscript><p class="notice">This page needs JavaScript to show the details.</p></noscript>
 
-    <section id="projects" data-view="valley">
-      <h2>Projects</h2>
-      <div class="records trail" data-field="projects"></div>
+    <section id="projects">
+      <!-- motion.js draws the map and moves it to the project being read -->
+      <div class="map" aria-hidden="true">
+        <svg><g><path class="land"/><path class="country"/><path class="road"/><path class="travelled"/></g></svg>
+        <div class="pins"></div>
+      </div>
+      <div class="trip">
+        <h2>Projects</h2>
+        <div class="stops" data-field="projects"></div>
+      </div>
     </section>
 
-    <section id="experience" data-view="valley">
+    <section id="about">
+      <h2>About me</h2>
+      <div data-field="intro"></div>
+    </section>
+
+    <section id="experience">
       <h2>Experience</h2>
       <div class="records" data-field="experience"></div>
     </section>
 
-    <section id="online" data-view="oasis">
-      <h2>Websites</h2>
-      <div class="records floating" data-field="digitalProjects"></div>
-    </section>
-
-    <section id="skills" data-view="oasis">
+    <section id="skills">
       <h2>Skills</h2>
       <ul class="skills" data-field="skills"></ul>
       <div class="facts">
@@ -117,14 +91,20 @@
       </div>
     </section>
 
-    <section id="certificates" data-view="oasis">
+    <section id="certificates">
       <h2>Certificates &amp; licences</h2>
-      <div class="records papers" data-field="certificates"></div>
+      <div class="records" data-field="certificates"></div>
     </section>
 
-    <section id="contact" data-view="sea">
+    <section id="online">
+      <h2>My websites</h2>
+      <div class="records" data-field="digitalProjects"></div>
+    </section>
+
+    <section id="contact">
       <h2>Contact</h2>
       <div class="reach">
+        <div class="contact-photo" data-field="contactPhoto" hidden></div>
         <ul class="contact" data-field="contact"></ul>
         <form class="message" id="message" hidden>
           <h3>Send a message</h3>

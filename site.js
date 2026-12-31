@@ -66,7 +66,7 @@ function record(title, item) {
   const where = joined([item.organization, item.location], ", ");
   const highlights = listItems(item.highlights);
   const head = [
-    element("p", joined([item.start, item.end].map(formatDate), " – "), "when"),
+    element("p", joined([item.start, item.end].map(formatDate), " to "), "when"),
     element("h3", isWebLink(item.link) ? link(title, item.link) : title),
     where && element("p", where, "where"),
   ];
@@ -76,6 +76,22 @@ function record(title, item) {
     gallery(item.photos),
   ].filter(Boolean);
   return element("article", rest.length > 0 ? foldable(head, rest) : head);
+}
+
+/** A project on the map. motion.js reads where it is from the data attributes. */
+function stop(item) {
+  const node = element("article", [
+    element("h3", isWebLink(item.link) ? link(item.name, item.link) : item.name),
+    element("p", joined([item.start, item.end].map(formatDate), " to "), "when"),
+    element("p", joined([item.organization, item.location], ", "), "where"),
+    has(item.description) && element("p", item.description),
+    gallery(item.photos),
+  ]);
+  if (item.map?.length === 2) {
+    [node.dataset.lon, node.dataset.lat] = item.map;
+    node.dataset.place = item.location;
+  }
+  return node;
 }
 
 /** Opens a photo over the page. */
@@ -154,11 +170,11 @@ function messageForm(email) {
   });
 }
 
-function photo(profile) {
-  if (!has(profile.photo)) return null;
+function photo({ name }, src) {
+  if (!has(src)) return null;
   const image = element("img");
-  image.src = profile.photo;
-  image.alt = has(profile.name) ? `Portrait of ${profile.name}` : "";
+  image.src = src;
+  image.alt = has(name) ? `${name} at work` : "";
   return image;
 }
 
@@ -167,10 +183,12 @@ function render(profile) {
   fill("profession", joined([profile.profession, profile.tagline], ", "));
   fill("place", joined([profile.location], ""));
   fill("intro", introduction(profile.intro));
-  fill("photo", photo(profile));
+  document.getElementById("about").hidden = !has(profile.intro);
+  fill("workPhoto", photo(profile, [profile.workPhoto, profile.photo].find(has)));
+  fill("contactPhoto", photo(profile, profile.contactPhoto));
 
   fill("projects", (profile.projects ?? []).filter(({ name }) => has(name))
-    .map((item) => record(item.name, item)));
+    .map(stop));
   fill("experience", (profile.experience ?? []).filter(({ role }) => has(role))
     .map((item) => record(item.role, item)));
 
@@ -213,7 +231,7 @@ fetch(local(PROFILE))
   .then((profile) => {
     render(profile);
     // The page is complete without this, so a failure here is harmless
-    import("./motion.js").catch((error) => console.warn("No 3D cards", error));
+    import("./motion.js").catch((error) => console.warn("No map", error));
   })
   .catch((error) => {
     console.error(`Could not load ${PROFILE}`, error);
